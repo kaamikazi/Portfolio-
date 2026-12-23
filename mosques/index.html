@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosque scenes</title>
+<meta name="claude:search" content="A gallery of 50 looping pixel-art animations of mosques and Muslim life, each one minute long: people praying, famous styles of mosque around the world, everyday kindness, Ramadan and Eid, and quiet moments of wondering. Pick a scene to watch it large, go full screen, step through the set, or save it as an MP4 video loop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:only dark;--bg:#0b5158;--deep:#073a41;--ink:#fff4dc;--soft:#c3dcd3;--hot:#ff9a6b;--tile:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff4dc' d='M0 0h24v24H0z'/%3E%3Cpath fill='%231b7f83' d='M12 1l3 4h4v4l4 3-4 3v4h-4l-3 4-3-4H5v-4l-4-3 4-3V5h4z'/%3E%3Cpath fill='%23ff9a6b' d='M12 8l4 4-4 4-4-4z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:500 30px/1.05 "Pixelify Sans",ui-monospace,monospace;margin:0;text-wrap:balance}
+.w{max-width:1272px;margin:auto;padding-inline:16px}
+header{background:var(--deep)}
+[hidden]{display:none!important}
+#screen{background:#04262b;display:flex;justify-content:center}
+video,canvas{display:block;width:min(100%,calc(74svh*16/9));aspect-ratio:16/9;background:#04262b;image-rendering:pixelated;cursor:pointer}
+#screen:fullscreen{align-items:center}#screen:fullscreen :is(video,canvas){width:min(100vw,calc(100vh*16/9))}
+.bar{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding-block:18px 14px}
+.bar p{margin:.35em 0 0;color:var(--soft)}
+h1{font-size:clamp(28px,4vw,42px)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;background:var(--ink);color:var(--deep);cursor:pointer}
+button.alt{background:#17707a;color:var(--ink)}
+button:hover{filter:brightness(1.1)}button[disabled]{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#msg:empty{display:none}
+#msg{margin:0;padding-bottom:14px;color:var(--soft)}
+.tiles{height:24px;background:var(--tile) center/24px}
+nav{position:sticky;top:0;z-index:2;background:var(--ink);overflow-x:auto;scrollbar-width:none}
+nav div{display:flex;gap:4px}
+nav a{flex:none;color:var(--deep);font-weight:600;text-decoration:none;padding:11px 10px;white-space:nowrap}
+nav a:first-child{margin-left:-10px}
+nav a:hover{background:var(--hot)}
+section{padding-block:36px 8px}
+section h2{font-size:clamp(28px,3.4vw,38px)}
+section p{margin:.3em 0 1em;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.card{display:block;padding:0;min-height:0;background:none;color:var(--ink);text-align:start;font:400 15px/1.3 Figtree,system-ui,sans-serif}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:7px;background:var(--deep)}
+.card:hover img,.card[aria-current=true] img{outline:4px solid var(--hot)}
+footer{padding-block:40px;color:var(--soft);font-size:15px}
+footer p{max-width:70ch;margin:0}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="screen"><video id="v" loop muted playsinline aria-describedby="name"></video><canvas id="live" width="480" height="270" hidden role="img" aria-describedby="name"></canvas></div>
+  <div class="w">
+    <div class="bar">
+      <div><h1 id="name" aria-live="polite">Rows in the courtyard at sunset</h1><p>One of 50 mosque scenes. Each loops every minute.</p></div>
+      <div class="row"><button id="play">Pause</button><button id="save" hidden>Save video</button><button id="prev" class="alt" aria-label="Previous scene">Back</button><button id="next" class="alt" aria-label="Next scene">Next</button><button id="any" class="alt">Surprise me</button><button id="full" class="alt" hidden>Full screen</button></div>
+    </div>
+    <p id="msg" role="status"></p>
+  </div>
+</header>
+<div class="tiles" aria-hidden="true"></div>
+<nav aria-label="Sections"><div class="w" id="nav"></div></nav>
+<main class="w" id="all"></main>
+<footer class="w"><p>Every scene is drawn by code. The mosques follow real places and building styles, simplified.</p></footer>
+<script src="list.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), v = $('v'), cv = $('live');
+  const SETS = [['prayer', 'Prayer', 'Together in the hall, or alone on a rooftop, a boat or a station platform.'], ['world', 'Mosques of the world', 'From the Kaaba to mud brick, blue tile, a timber mosque in the snow and a tin roof in the rice fields.'], ['life', 'Every day', 'Washing, reading, teaching, baking, planting, and water for a thirsty dog.'], ['ramadan', 'Ramadan and Eid', 'The new moon, the drummer before dawn, sunset tables and Eid morning.'], ['wonder', 'Wondering', 'Quiet moments of looking up and asking.']];
+  const by = new Map(SCENES.map((s, i) => [s.id, i])), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('nav').innerHTML = SETS.map(([id, n]) => `<a href="#${id}">${n}</a>`).join('');
+  $('all').innerHTML = SETS.map(([id, n, d]) => `<section id="${id}"><h2>${n}</h2><p>${d}</p><div class="grid">${SCENES.filter(s => s.set === id).map(s => `<button class="card" data-id="${s.id}"><img src="thumbs/${s.id}.webp" width="480" height="270" loading="lazy" alt="">${s.name}</button>`).join('')}</div></section>`).join('');
+  let at = 0, downloads = null, live = null, engine = null, wants = true;
+  const label = () => { $('play').textContent = (live ? !live.on : v.paused) ? 'Play' : 'Pause'; };
+  // if a video can't play here, draw the same scene live from its code
+  const mount = (id, on) => {
+    const { W, H, FPS, SECS, renderer } = MosqueScenes, draw = renderer(id), g = cv.getContext('2d'), total = FPS * SECS; let raf = 0, f = 0, last = 0;
+    const paint = () => g.putImageData(new ImageData(new Uint8ClampedArray(draw(f / total).buffer), W, H), 0, 0);
+    const me = { on, stop: () => cancelAnimationFrame(raf) };
+    const tick = now => { raf = requestAnimationFrame(tick); if (!me.on || now - last < 1000 / FPS - 4) return; last = now; f = (f + 1) % total; paint(); };
+    paint(); raf = requestAnimationFrame(tick); return me;
+  };
+  const drawLive = async (id, play) => {
+    engine ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'mosque-scenes.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+    try { await engine; if (SCENES[at].id !== id) return; live?.stop(); v.hidden = true; $('save').hidden = true; cv.hidden = false; live = mount(id, play); label(); }
+    catch { $('msg').textContent = 'This scene didn’t load. Reload the page to try again.'; }
+  };
+  const toggle = () => { if (live) { live.on = !live.on; label(); } else v.paused ? v.play().catch(label) : v.pause(); };
+  const show = (i, play = true) => {
+    live?.stop(); live = null; cv.hidden = true; v.hidden = false; $('save').hidden = !downloads; wants = play;
+    at = (i + SCENES.length) % SCENES.length; const s = SCENES[at];
+    document.querySelector('.card[aria-current]')?.removeAttribute('aria-current'); document.querySelector(`[data-id="${s.id}"]`).setAttribute('aria-current', 'true');
+    $('name').textContent = s.name; $('msg').textContent = ''; v.poster = `thumbs/${s.id}.webp`; v.src = `loops/${s.id}.mp4`; if (play) v.play().catch(label); else v.load(); try { localStorage.setItem('mosque', s.id); } catch {}
+  };
+  v.onplay = v.onpause = label; v.onerror = () => drawLive(SCENES[at].id, wants);
+  v.onclick = cv.onclick = $('play').onclick = toggle;
+  $('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1); $('any').onclick = () => show(at + 1 + Math.floor(Math.random() * (SCENES.length - 1)));
+  $('full').hidden = !document.fullscreenEnabled; $('full').onclick = () => $('screen').requestFullscreen().catch(() => { $('full').hidden = true; $('msg').textContent = 'Full screen isn’t available here.'; });
+  addEventListener('keydown', e => { if (e.target.closest?.('nav') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  $('all').onclick = e => { const c = e.target.closest('.card'); if (c) { show(by.get(c.dataset.id)); $('top').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); } };
+  $('save').onclick = async () => {
+    const s = SCENES[at]; $('save').disabled = true; $('msg').textContent = 'Getting the video…';
+    try { const r = await fetch(`loops/${s.id}.mp4`); if (!r.ok) throw 0; await downloads.save({ filename: `${s.id}.mp4`, data: await r.blob() }); $('msg').textContent = 'Saved.'; }
+    catch { $('msg').textContent = 'The video wasn’t saved. Press Save video to try again.'; }
+    $('save').disabled = false;
+  };
+  self.claude?.use?.('downloads').then(d => { downloads = d; $('save').hidden = !d || !!live; });
+  let first = 'courtyard'; try { first = localStorage.getItem('mosque') || first; } catch {}
+  show(by.get(first) ?? 0, !still); label();
+}
+</script>
+</body>
+</html>
