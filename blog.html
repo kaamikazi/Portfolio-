@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random things</title>
+<meta name="claude:search" content="A personal blog and journal. The owner writes short or long posts about their day, what they read, what they saw, experiences, philosophy and anything else, adds photos, and posts them or keeps them private. A wide pixel-art cover changes every few minutes and the page colours change with it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:only dark;--cover-bg:#2a1130;--cover-ink:#ffe9c8;--cover-accent:#ff7a45;--soft:color-mix(in srgb,var(--cover-ink) 13%,var(--cover-bg));--dim:color-mix(in srgb,var(--cover-ink) 78%,var(--cover-bg))}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--cover-bg);color:var(--cover-ink);font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;transition:background 1.6s,color 1.6s;overflow-x:clip}
+.w{max-width:1120px;margin:auto;padding-inline:max(18px,4vw)}
+pixel-cover{height:clamp(300px,37.5vw,620px)}
+.head{height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-block:clamp(18px,3.5vw,48px);text-shadow:0 1px 12px var(--cover-bg),0 0 3px var(--cover-bg)}
+h1,h2{font-weight:400;text-wrap:balance;margin:0;overflow-wrap:break-word}
+h1,dialog h2{font-family:"Jacquard 24",Georgia,serif}
+h1{font-size:clamp(50px,7.5vw,104px);line-height:.92;max-width:9em}
+.head p{margin:.5em 0 0;max-width:34ch;font-size:20px}
+button,.btn{font:700 17px/1.2 "Alegreya Sans",system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:0;background:var(--soft);color:var(--cover-ink);cursor:pointer;transition:background 1.6s;display:inline-flex;align-items:center;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;cursor:default}
+.go,[aria-pressed=true]{background:var(--cover-accent);color:var(--cover-bg)}
+:focus-visible{outline:3px solid var(--cover-ink);outline-offset:3px}
+input,textarea{font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;width:100%;min-height:46px;padding:9px 12px;border:0;border-radius:0;background:var(--soft);color:var(--cover-ink)}
+::placeholder{color:var(--dim);opacity:1}
+.bar{position:sticky;top:0;z-index:5;background:var(--cover-bg);transition:background 1.6s}
+.bar .w{display:flex;gap:12px;padding-block:12px;align-items:center}
+.kinds{display:flex;gap:6px;overflow-x:auto;flex:1;padding:4px;margin:-4px;scrollbar-width:none}.kinds button{flex:none}
+#find{max-width:340px;margin:18px 0 0}
+main{padding-block:14px 80px;min-height:60vh}
+.post{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 30px;margin-top:40px;color:inherit;text-decoration:none}
+.pic{aspect-ratio:8/3;background-size:100% 1200%;image-rendering:pixelated;width:100%}
+.post img.pic{aspect-ratio:3/2;object-fit:cover;image-rendering:auto}
+.when{color:var(--cover-accent);font-weight:700;margin:0}.when span{color:var(--dim);font-weight:400}
+.post h2,article h2{font:700 30px/1.15 Alegreya,Georgia,serif;margin:2px 0 4px}.post:hover h2,.post:hover .cut{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.cut{font:400 20px/1.5 Alegreya,Georgia,serif;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;white-space:pre-line;overflow-wrap:break-word;max-width:66ch}
+article{max-width:680px;margin:auto;padding-top:26px}article h2{font-size:clamp(34px,5vw,50px);line-height:1.06;margin:6px 0 18px}
+.body{font:400 21px/1.62 Alegreya,Georgia,serif;overflow-wrap:break-word}.body p{margin:0 0 1em;white-space:pre-line}.body blockquote{margin:0 0 1em;padding-inline-start:1.2em;font-style:italic;color:var(--cover-accent);white-space:pre-line}.body a{color:var(--cover-accent)}
+article img{display:block;width:100%;height:auto;margin:0 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.turn{justify-content:space-between;margin-top:36px}
+.starts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;margin-top:22px}
+.starts button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;background:none;text-align:start;font-weight:400}.starts b{display:block;font:700 23px/1.2 Alegreya,Georgia,serif;margin-top:8px}
+.big{font:400 26px/1.35 Alegreya,Georgia,serif;margin:36px 0 0;max-width:34ch}
+#note{margin:18px 0 0;padding:12px 16px;background:var(--soft)}
+#older{margin-top:44px}
+dialog{border:0;padding:0;background:var(--cover-bg);color:var(--cover-ink);width:min(720px,100vw);max-width:100vw;max-height:94dvh;overflow:auto}
+dialog::backdrop{background:#000a}
+form{padding:clamp(18px,4vw,34px);display:grid;gap:14px}form h2{font-size:38px;line-height:1}
+label{display:grid;gap:4px;font-weight:700}label input,label textarea{font-weight:400}
+.wrap{display:flex;flex-wrap:wrap;gap:6px}
+#text{min-height:230px;font:400 20px/1.55 Alegreya,Georgia,serif;resize:vertical}
+.hint{margin:0;color:var(--dim)}.err{margin:0;padding:10px 14px;background:var(--cover-ink);color:var(--cover-bg);font-weight:700}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"+";font-size:24px}details[open] summary::before{content:"–"}
+.scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.scenes button{padding:0;min-height:0;display:block;background:none}.scenes [aria-pressed=true]{outline:4px solid var(--cover-accent)}
+.shots{display:flex;flex-wrap:wrap;gap:10px}.shots button{padding:0;position:relative;width:104px;height:78px;background:var(--soft)}.shots img{width:100%;height:100%;object-fit:cover}.shots span{position:absolute;inset:auto 0 0;background:var(--cover-bg);font-size:15px;padding:3px;text-align:center}
+.tick{display:flex;align-items:center;gap:8px;min-height:44px}.tick input{width:22px;height:22px;min-height:0;accent-color:var(--cover-accent)}
+@media(max-width:700px){.post{grid-template-columns:minmax(0,1fr);margin-top:34px}.post h2{font-size:27px}.starts{grid-template-columns:repeat(2,minmax(0,1fr))}.scenes{grid-template-columns:repeat(3,minmax(0,1fr))}dialog{width:100vw;height:100dvh;max-height:none;margin:0}.send{position:sticky;bottom:0;background:var(--cover-bg);padding-block:10px}.send{gap:8px;flex-wrap:nowrap}.send button{flex:auto;justify-content:center;padding:0 10px;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){body,button,.btn,.bar{transition:none}}
+</style>
+</head>
+<body>
+<pixel-cover id="cover" minutes="3"><header class="w head"><h1 id="name">Random things</h1><p id="line">My days, what I read, what I saw, and what I make of it.</p></header></pixel-cover>
+<nav class="bar" aria-label="Posts"><div class="w"><div class="kinds" id="kinds"></div><button class="go" id="write" hidden>Write</button></div></nav>
+<main class="w">
+  <p id="note" role="status">Opening the blog…</p>
+  <input id="find" type="search" placeholder="Search posts" aria-label="Search posts" hidden>
+  <div id="view"></div>
+  <button id="older" hidden>Show older posts</button>
+  <p id="own" hidden style="margin-top:56px"><button id="setup">Name and covers</button></p>
+</main>
+
+<dialog id="pen" aria-labelledby="penname"><form id="penform">
+  <h2 id="penname">Write</h2>
+  <div class="wrap" id="penkinds" role="group" aria-label="What is this about?"></div>
+  <label id="titlelabel" for="title"><span id="titleword">Title</span><input id="title" maxlength="200" autocomplete="off"></label>
+  <label for="text"><span id="textword">What happened?</span><textarea id="text" maxlength="60000"></textarea></label>
+  <p class="hint">Start a line with &gt; for a quote. Use *stars* for italics and **two stars** for bold.</p>
+  <div class="shots" id="shots"></div>
+  <div class="row"><input type="file" id="file" accept="image/*" multiple hidden aria-label="Photos"><button type="button" id="addpic" hidden>Add photos</button></div>
+  <details id="more"><summary>Date and scene</summary><div style="display:grid;gap:14px">
+    <label for="day">Date (leave empty for right now)<input id="day" type="date"></label>
+    <div class="scenes" id="scenes" role="group" aria-label="Scene shown with this post"></div></div></details>
+  <p class="err" id="penerr" role="alert" hidden></p>
+  <div class="row send"><button type="submit" class="go" id="post">Post</button><button type="button" id="keep">Keep private</button><button type="button" id="penclose">Close</button></div>
+</form></dialog>
+
+<dialog id="set" aria-labelledby="setname"><form id="setform">
+  <h2 id="setname">Name and covers</h2>
+  <label for="sname">Blog name<input id="sname" maxlength="60" autocomplete="off"></label>
+  <label for="sline">Line under the name<input id="sline" maxlength="140" autocomplete="off"></label>
+  <label for="smins">Minutes each cover stays<input id="smins" type="number" min="1" max="120" inputmode="numeric"></label>
+  <div class="wrap" id="moods" role="group" aria-label="Covers to use"></div>
+  <p class="err" id="seterr" role="alert" hidden></p>
+  <div class="row send"><button class="go" id="setsave">Save</button><button type="button" id="setclose">Close</button></div>
+</form></dialog>
+
+<script src="covers/pixel-cover.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), cover = $('cover'), COVERS = customElements.get('pixel-cover').covers, el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+  // name, what the title box asks, what the text box asks, scene shown on the first page
+  const KINDS = { day: ['My day', 'Title', 'What happened today?', 'wall-3'], read: ['Read', 'Book, article or author', 'What stayed with you?', 'wind-2'], saw: ['Saw', 'Film, show, place or thing', 'What did you see?', 'gild-3'], lived: ['Experience', 'Title', 'What was it like?', 'gild-1'], think: ['Philosophy', 'Title', 'What are you thinking about?', 'moon-3'], other: ['Everything else', 'Title', 'Say anything.', 'moon-2'] };
+  const kindOf = p => KINDS[p.kind] ? p.kind : 'other', sceneOf = p => COVERS.some(c => c.id === p.scene) ? p.scene : KINDS[kindOf(p)][3], okId = s => typeof s === 'string' && /^[\w.:~-]{4,200}$/.test(s), store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+  const scene = (id, cls = 'pic') => { const i = ['wind', 'gild', 'moon', 'wall'].indexOf(id.slice(0, 4)) * 3 + +id.slice(5) - 1, e = el('span', { className: cls }); e.style.cssText = `display:block;background-image:url(covers/thumbs.webp);background-position:0 ${i / 11 * 100}%`; return e; };
+  const date = (ms, long) => new Date(ms).toLocaleDateString(undefined, long ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' });
+  let db = null, assets = null, owner = false, open = [], hidden = [], ready = false, kind = '', shown = 12, site = {};
+
+  // ---- reading ----
+  const all = () => { const pub = new Set(open.map(p => p.id)); return [...open, ...hidden.filter(p => !pub.has(p.id))].sort((a, b) => b.at - a.at); };
+  const inline = s => s.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*|https:\/\/[^\s<>"]+[^\s<>".,;:!?)\]'])/).map(x => /^\*\*[^*]+\*\*$/.test(x) ? el('strong', { textContent: x.slice(2, -2) }) : /^\*[^*]+\*$/.test(x) ? el('em', { textContent: x.slice(1, -1) }) : x.startsWith('https://') ? el('a', { href: x, textContent: x, target: '_blank', rel: 'noopener' }) : x);
+  const body = t => { const out = el('div', { className: 'body', dir: 'auto' }); for (const b of t.replace(/\r/g, '').split(/\n\s*\n/)) { let run = [], q = null; const end = () => { if (run.length) out.append(el(q ? 'blockquote' : 'p', { dir: 'auto' }, ...inline(run.join('\n')))); run = []; }; for (const l of b.split('\n')) { const isq = /^\s*>/.test(l); if (isq !== q) { end(); q = isq; } run.push(isq ? l.replace(/^\s*>\s?/, '') : l); } end(); } return out; };
+  const when = (p, long) => el('p', { className: 'when' }, `${KINDS[kindOf(p)][0]} `, el('span', { textContent: date(p.at, long) + (p.mine ? ', only you can see this' : '') }));
+  const photo = id => el('img', { src: '/_blob/' + id, alt: '', loading: 'lazy' });
+  const card = p => { const pic = p.photos[0] ? Object.assign(photo(p.photos[0]), { className: 'pic' }) : scene(sceneOf(p)); return el('a', { className: 'post', href: '#' + p.id }, pic, el('div', {}, when(p), p.title ? el('h2', { textContent: p.title, dir: 'auto' }) : null, el('p', { className: 'cut', dir: 'auto', textContent: p.text.replace(/\*+|^\s*>\s?/gm, '').replace(/\n\s*\n/g, '\n') }))); };
+  const full = (p, list) => { const i = list.indexOf(p), a = el('article', {}, el('p', { style: 'margin:0 0 22px' }, el('a', { className: 'btn', href: '#home', textContent: 'All posts' })), when(p, true), p.title ? el('h2', { textContent: p.title, dir: 'auto' }) : null, ...p.photos.map(photo), body(p.text)), turn = el('div', { className: 'row turn' }), go = (q, t) => q ? el('a', { className: 'btn', href: '#' + q.id, textContent: t }) : el('span');
+    if (owner) { const del = el('button', { textContent: 'Delete' }); let sure = 0; del.onclick = async () => { if (!sure) { sure = 1; del.textContent = 'Delete for good?'; del.classList.add('go'); setTimeout(() => { sure = 0; del.textContent = 'Delete'; del.classList.remove('go'); }, 5000); return; } del.disabled = true; try { await db.doc(`posts/${p.id}`).delete(); await db.doc(`private/${p.id}`).delete(); for (const x of p.photos) assets?.delete(x).catch(() => {}); location.hash = 'home'; } catch { del.disabled = false; say('That post could not be deleted. Check your connection and try again.'); } }; a.append(el('div', { className: 'row', style: 'margin-top:30px' }, el('button', { textContent: 'Edit', onclick: () => pen(p) }), del)); }
+    turn.append(go(list[i + 1], 'Older post'), go(list[i - 1], 'Newer post')); a.append(turn); return a; };
+  let noteAt = ''; const say = t => { noteAt = t; $('note').textContent = t; $('note').hidden = !t; };
+  let last = null;
+  const draw = () => {
+    const list = all(), id = location.hash.slice(1), p = list.find(p => p.id === id), v = $('view');
+    cover.hold = p ? { cover: COVERS.find(c => c.id === sceneOf(p)), until: Infinity } : null;
+    $('kinds').hidden = !ready; $('find').hidden = !!p || list.length < 5; $('older').hidden = true; $('own').hidden = !owner || !!p; if (!ready) return;
+    if (p) { v.replaceChildren(full(p, list)); }
+    else {
+      const q = $('find').value.trim().toLowerCase(), hit = list.filter(p => (!kind || kindOf(p) === kind) && (!q || (p.title + ' ' + p.text).toLowerCase().includes(q)));
+      if (hit.length) { v.replaceChildren(...hit.slice(0, shown).map(card)); $('older').hidden = hit.length <= shown; }
+      else if (owner && !q && !list.length) v.replaceChildren(el('p', { className: 'big', textContent: 'Your blog is ready. What would you like to write about first?' }), el('div', { className: 'starts' }, ...Object.entries(KINDS).map(([k, [n, , ask, s]]) => el('button', { onclick: () => pen(null, k) }, scene(s), el('b', { textContent: n }), ask))));
+      else v.replaceChildren(el('p', { className: 'big', textContent: q ? 'No posts match that search.' : kind ? `Nothing under ${KINDS[kind][0]} yet.` : 'Nothing posted yet.' }));
+    }
+    for (const b of $('kinds').children) b.setAttribute('aria-pressed', !p && b.dataset.k === kind);
+    if (last !== null && last !== (p?.id || '')) scrollTo(0, p || last ? cover.offsetHeight : 0); last = p?.id || '';
+  };
+  $('kinds').append(...[['', 'All'], ...Object.entries(KINDS).map(([k, v]) => [k, v[0]])].map(([k, n]) => { const b = el('button', { textContent: n }); b.dataset.k = k; b.onclick = () => { kind = k; shown = 12; if (location.hash.length > 1 && location.hash !== '#home') location.hash = 'home'; else draw(); }; return b; }));
+  $('find').oninput = () => { shown = 12; draw(); }; $('older').onclick = () => { shown += 12; draw(); }; addEventListener('hashchange', draw);
+
+  // ---- writing ----
+  let d = null, busy = false; const blank = k => ({ id: 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind: k || kind || 'day', title: '', text: '', day: '', scene: '', photos: [], files: [], gone: [], old: null });
+  const isoDay = ms => { const t = new Date(ms), z = n => String(n).padStart(2, '0'); return `${t.getFullYear()}-${z(t.getMonth() + 1)}-${z(t.getDate())}`; };
+  const words = () => d.title.trim() || d.text.trim() || d.photos.length || d.files.length, plain = () => { const { files, ...x } = d; return x; };
+  const saveDraft = () => { if (d && !d.old) store.set('blog-draft', d.title.trim() || d.text.trim() ? JSON.stringify(plain()) : null); label(); }, label = () => { $('write').textContent = store.get('blog-draft') ? 'Finish draft' : 'Write'; };
+  const penErr = t => { $('penerr').textContent = t; $('penerr').hidden = !t; };
+  const penDraw = () => { const k = KINDS[d.kind]; for (const b of $('penkinds').children) b.setAttribute('aria-pressed', b.dataset.k === d.kind); $('titleword').textContent = k[1] + (k[1] === 'Title' ? ' (optional)' : ''); $('textword').textContent = k[2]; for (const b of $('scenes').children) b.setAttribute('aria-pressed', b.dataset.s === d.scene); $('penname').textContent = d.old ? 'Edit post' : 'Write'; $('post').textContent = d.old && !d.old.mine ? 'Save' : 'Post'; $('keep').textContent = d.old?.mine ? 'Save as private' : 'Keep private'; $('addpic').hidden = !assets;
+    $('shots').replaceChildren(...d.photos.map(id => el('button', { type: 'button', onclick: () => { d.photos = d.photos.filter(x => x !== id); d.gone.push(id); penDraw(); } }, photo(id), el('span', { textContent: 'Remove' }))), ...d.files.map(f => el('button', { type: 'button', onclick: () => { d.files = d.files.filter(x => x !== f); URL.revokeObjectURL(f.url); penDraw(); } }, el('img', { src: f.url, alt: '' }), el('span', { textContent: 'Remove' })))); };
+  const show = () => { $('title').value = d.title; $('text').value = d.text; $('day').value = d.day; $('more').open = false; penErr(''); penDraw(); cover.paused = true; if (!$('pen').open) $('pen').showModal(); };
+  const pen = (p, k) => { if (p) d = { ...blank(), id: p.id, kind: kindOf(p), title: p.title, text: p.text, day: isoDay(p.at), scene: sceneOf(p), photos: [...p.photos], old: p }; else { let s = null; try { s = JSON.parse(store.get('blog-draft')); } catch {} d = { ...blank(k), ...(s && typeof s.text === 'string' ? s : {}), files: [], old: null }; if (k) d.kind = k; if (!d.scene) d.scene = cover.cover?.id || KINDS[d.kind][3]; } show(); };
+  $('penkinds').append(...Object.entries(KINDS).map(([k, v]) => { const b = el('button', { type: 'button', textContent: v[0], onclick: () => { d.kind = k; penDraw(); saveDraft(); } }); b.dataset.k = k; return b; }));
+  $('scenes').append(...COVERS.map(c => { const b = el('button', { type: 'button', ariaLabel: c.name, onclick: () => { d.scene = c.id; penDraw(); saveDraft(); } }, scene(c.id)); b.dataset.s = c.id; return b; }));
+  for (const k of ['title', 'text', 'day']) $(k).oninput = () => { d[k] = $(k).value; saveDraft(); };
+  $('write').onclick = () => pen(); $('penclose').onclick = () => { if (!busy) $('pen').close(); }; $('pen').oncancel = e => { if (busy) e.preventDefault(); }; $('pen').onclose = () => { cover.paused = false; saveDraft(); d = null; };
+  $('addpic').onclick = () => $('file').click();
+  // photos are made smaller before they are stored
+  const shrink = async f => { const url = URL.createObjectURL(f); try { const im = new Image(); im.src = url; await im.decode(); const k = Math.min(1, 1800 / Math.max(im.naturalWidth, im.naturalHeight)), c = el('canvas', { width: Math.round(im.naturalWidth * k), height: Math.round(im.naturalHeight * k) }), g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); return await new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(Error('blank')), 'image/jpeg', .86)); } finally { URL.revokeObjectURL(url); } };
+  $('file').onchange = async () => { const at = d, fs = [...$('file').files]; $('file').value = ''; penErr(''); for (const f of fs) { try { const blob = await shrink(f); if (d !== at) return; d.files.push({ blob, url: URL.createObjectURL(blob) }); penDraw(); } catch { penErr(`${f.name} could not be opened as a photo. Try a JPEG or PNG.`); } } };
+  const send = async mine => {
+    if (busy) return; if (!words()) { penErr('Write something first, or add a photo.'); $('text').focus(); return; }
+    if (!db) { penErr('The blog is not connected right now. Your words are kept on this device.'); return; }
+    busy = true; penErr(''); const was = $(mine ? 'keep' : 'post').textContent, b = $(mine ? 'keep' : 'post'); $('post').disabled = $('keep').disabled = true; b.textContent = 'Saving…';
+    try {
+      while (d.files.length) { const f = d.files[0], r = await assets.upload(f.blob); d.photos.push(r.id); d.files.shift(); URL.revokeObjectURL(f.url); }
+      const old = d.old, sameDay = old && d.day === isoDay(old.at), at = sameDay ? old.at : d.day && d.day !== isoDay(Date.now()) ? new Date(d.day + 'T12:00').getTime() : Date.now(), rec = { kind: d.kind, title: d.title.trim(), text: d.text.trim(), scene: d.scene, photos: d.photos, at };
+      await db.doc(`${mine ? 'private' : 'posts'}/${d.id}`).set(rec); if (old && !!old.mine !== mine) await db.doc(`${mine ? 'posts' : 'private'}/${d.id}`).delete();
+      for (const x of d.gone) assets?.delete(x).catch(() => {}); if (!old) store.set('blog-draft', null); const id = d.id; d.title = d.text = ''; busy = false; $('pen').close(); kind = ''; if (location.hash.slice(1) === id) draw(); else location.hash = old ? id : 'home';
+    } catch (e) { penErr(e?.code === 'quota_exceeded' ? 'The blog is full. Delete an old post or photo, then try again.' : 'That did not save. Your words are still here, so check your connection and try again.'); penDraw(); }
+    busy = false; $('post').disabled = $('keep').disabled = false; b.textContent = was; };
+  $('penform').onsubmit = e => { e.preventDefault(); send(false); }; $('keep').onclick = () => send(true);
+
+  // ---- name and covers ----
+  const MOODS = { wind: 'Swordsmen', gild: 'Golden kingdom', moon: 'Gothic city', wall: 'Walled towns' };
+  $('moods').append(...Object.entries(MOODS).map(([k, n]) => el('label', { className: 'tick' }, el('input', { type: 'checkbox', id: 'm-' + k }), n)));
+  const dress = s => { site = s; if (typeof s.name === 'string' && s.name) $('name').textContent = s.name; if (typeof s.line === 'string') $('line').textContent = s.line; cover.setAttribute('minutes', Math.min(120, Math.max(1, +s.minutes || 3))); cover.setAttribute('themes', Array.isArray(s.moods) ? s.moods.filter(m => MOODS[m]).join(' ') : ''); draw(); };
+  $('setup').onclick = () => { $('sname').value = $('name').textContent; $('sline').value = $('line').textContent; $('smins').value = cover.getAttribute('minutes'); const m = Array.isArray(site.moods) && site.moods.length ? site.moods : Object.keys(MOODS); for (const k in MOODS) $('m-' + k).checked = m.includes(k); $('seterr').hidden = true; $('set').showModal(); };
+  $('setclose').onclick = () => $('set').close();
+  $('setform').onsubmit = async e => { e.preventDefault(); const s = { name: $('sname').value.trim() || 'Random things', line: $('sline').value.trim(), minutes: Math.min(120, Math.max(1, +$('smins').value || 3)), moods: Object.keys(MOODS).filter(k => $('m-' + k).checked) }; $('setsave').disabled = true; try { await db.doc('site/about').set(s); dress(s); $('set').close(); } catch { $('seterr').textContent = 'That did not save. Check your connection and try again.'; $('seterr').hidden = false; } $('setsave').disabled = false; };
+
+  // ---- start ----
+  try { const s = JSON.parse(store.get('blog-site')); if (s) dress(s); } catch {}
+  const read = (snap, mine) => snap.docs.map(x => { const v = x.data() || {}; return { id: x.id, mine, kind: v.kind, title: String(v.title ?? ''), text: String(v.text ?? ''), scene: v.scene, at: Number.isFinite(v.at) ? v.at : 0, photos: Array.isArray(v.photos) ? v.photos.filter(okId) : [] }; });
+  (async () => {
+    draw(); const C = window.claude; if (!C?.use) { say('Posts show when this page is opened on claude.ai.'); return; }
+    const slow = setTimeout(() => say('Posts are taking a while to load. Still trying.'), 10000);
+    let user; [db, user] = await Promise.all([C.use('db'), C.use('user')]);
+    if (!db) { clearTimeout(slow); say('Sign in to Claude to read these posts.'); return; }
+    owner = !!(await user?.isOwner()); const wait = new Set(owner ? ['posts', 'private'] : ['posts']);
+    const got = (n, snap, f) => { f(snap); if (!snap.metadata.fromCache || snap.docs.length) wait.delete(n); if (!snap.metadata.fromCache && !wait.size) { clearTimeout(slow); if (/^(Open|Posts are)/.test(noteAt || $('note').textContent)) say(''); } if (!wait.size) { ready = true; $('write').hidden = !owner; label(); } draw(); }, bad = e => { clearTimeout(slow); say(e.code === 'revoked' ? 'The blog lost its connection. Reload the page to carry on.' : 'The posts could not be loaded. Reload the page to try again.'); };
+    db.collection('posts').orderBy('at', 'desc').limit(1000).onSnapshot(s => got('posts', s, s => { open = read(s, false); }), bad);
+    if (owner) db.collection('private').orderBy('at', 'desc').limit(1000).onSnapshot(s => got('private', s, s => { hidden = read(s, true); }), bad);
+    db.doc('site/about').onSnapshot(s => { if (s.exists) { dress(s.data()); store.set('blog-site', JSON.stringify(s.data())); } }, () => {});
+    if (owner) C.use('assets').then(a => { assets = a; if (d) penDraw(); });
+  })().catch(() => say('The posts could not be loaded. Reload the page to try again.'));
+  // if the page is updated while a post is being written, carry on where it was
+  const hot = window.claude?.hot; hot?.snapshot?.(() => d ? { d: plain() } : {}); hot?.ready?.(s => { if (s?.d && typeof s.d.text === 'string') { d = { ...blank(), ...s.d, files: [] }; show(); } });
+}
+</script>
+</body>
+</html>

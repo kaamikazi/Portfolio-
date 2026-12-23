@@ -204,7 +204,7 @@ const COVERS = (() => {
     c('wind-1', 'wind', 'Red sun field', .68, ['2a1130', 'ffe9c8', 'ff7a45'], wind1), c('wind-2', 'wind', 'The golden grove', .74, ['23423e', 'fff6d8', 'fbc934'], wind2), c('wind-3', 'wind', 'Duel by moonlight', .62, ['0c1534', 'e4eef0', 'ee4a40'], wind3),
     c('gild-1', 'gild', 'The tree of light', .78, ['1c2826', 'fff3c4', 'f3c03c'], gild1), c('gild-2', 'gild', 'Storm castle', .8, ['0e161c', 'e0e4d0', 'ffb84a'], gild2), c('gild-3', 'gild', 'City under false stars', .68, ['0b0a30', 'ece4fa', 'd49ce0'], gild3),
     c('moon-1', 'moon', 'Hunter’s moon', .72, ['140e1c', 'f8dcb8', 'e08848'], moon1), c('moon-2', 'moon', 'The lamp bridge', .6, ['0e1622', 'dce8e0', 'ffc46a'], moon2), c('moon-3', 'moon', 'The white garden', .74, ['1e2036', 'f8f0e4', 'ffc878'], moon3),
-    c('wall-1', 'wall', 'Over the wall', .62, ['3c1e2a', 'fff0c4', 'f0b06e'], wall1), c('wall-2', 'wall', 'Forest of giants', .56, ['1c3a34', 'fbfad8', 'b4c474'], wall2), c('wall-3', 'wall', 'Signal flares', .62, ['24406a', 'fff4d8', 'e0625a'], wall3)
+    c('wall-1', 'wall', 'Over the wall', .62, ['3c1e2a', 'fff0c4', 'f0b06e'], wall1), c('wall-2', 'wall', 'Forest of giants', .56, ['1c3a34', 'fbfad8', 'b4c474'], wall2), c('wall-3', 'wall', 'Signal flares', .62, ['24406a', 'fff4d8', 'ffb49a'], wall3)
   ];
 })();
 
