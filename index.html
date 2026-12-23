@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel scenes</title>
+<meta name="claude:search" content="Four looping pixel-art animations drawn in code: a beach walk at low tide, a rowing boat among floating lanterns, a rainy zebra crossing and a kite over a windy meadow. Painterly, dithered, high-angle hi-bit style. Each picture can be played, paused and scrubbed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:only light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f2c795;color:#33254a;font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+section{background:var(--bg);color:var(--ink);padding:clamp(20px,3.5vw,52px) max(4vw,16px)}
+.in{max-width:1240px;margin:auto;display:grid;gap:clamp(16px,3vw,44px);align-items:end}
+canvas{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;background:#222}
+h1,h2{font:500 clamp(34px,5vw,50px)/1.05 "Pixelify Sans",ui-monospace,monospace;margin:0;text-wrap:balance}
+h1{max-width:1240px;margin:0 auto clamp(16px,2.4vw,28px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+p{margin:.5em 0 1em;max-width:44ch}
+.bar{display:flex;gap:14px;align-items:center}
+button{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:44px;width:92px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+button:hover{opacity:.86}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+input{flex:1;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
+input::-webkit-slider-runnable-track{height:4px;background:var(--ink)}
+input::-moz-range-track{height:4px;background:var(--ink)}
+input::-webkit-slider-thumb{appearance:none;width:16px;height:24px;margin-top:-10px;background:var(--ink);border:3px solid var(--bg);outline:2px solid var(--ink)}
+input::-moz-range-thumb{width:12px;height:20px;border-radius:0;background:var(--ink);border:3px solid var(--bg);outline:2px solid var(--ink)}
+@media(min-width:900px){.in{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}section:nth-of-type(even) .in{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr)}section:nth-of-type(even) canvas{order:2}}
+</style>
+</head>
+<body>
+<main>
+<section style="--bg:#f2c795;--ink:#33254a">
+  <h1>Pixel scenes</h1>
+  <div class="in"><canvas id="tide" role="img" aria-label="Pixel art seen from above: a person in a red jumper and a small dog walk along a beach while waves wash in"></canvas>
+  <div><h2>Low tide</h2><p>A walk along the wet sand with the dog. The waves slowly take back the footprints.</p></div></div>
+</section>
+<section style="--bg:#1b1a4c;--ink:#ffdca0">
+  <div class="in"><canvas id="lanterns" role="img" aria-label="Pixel art seen from above: a rowing boat on a dark lake among floating paper lanterns, koi and lily pads"></canvas>
+  <div><h2>Lantern night</h2><p>Paper lanterns drift across the lake. Wherever their light lands, you can see the koi.</p></div></div>
+</section>
+<section style="--bg:#3a4470;--ink:#fff0c4">
+  <div class="in"><canvas id="rain" role="img" aria-label="Pixel art seen from above: people with umbrellas use a zebra crossing in the rain while a green car waits"></canvas>
+  <div><h2>After you</h2><p>A car stops in the rain and waits for a red umbrella and a yellow one to cross.</p></div></div>
+</section>
+<section style="--bg:#c3c35c;--ink:#23304a">
+  <div class="in"><canvas id="kite" role="img" aria-label="Pixel art seen from above: a child flies a red kite in a windy meadow while a white dog chases its shadow"></canvas>
+  <div><h2>First kite</h2><p>Gusts roll over the meadow, and the dog is sure it can catch the kite’s shadow.</p></div></div>
+</section>
+</main>
+<script src="pixel-scenes.js"></script>
+<script>
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const cv of document.querySelectorAll('canvas')) {
+    const name = cv.closest('.in').querySelector('h2').textContent;
+    const bar = document.createElement('div'); bar.className = 'bar';
+    const b = document.createElement('button'), r = document.createElement('input');
+    b.id = cv.id + '-play'; r.id = cv.id + '-o'; r.type = 'range'; r.max = 1000; r.setAttribute('aria-label', 'Position in ' + name);
+    bar.append(b, r); cv.nextElementSibling.append(bar);
+    const m = PixelScenes.mount(cv, cv.id, { autoplay: !still, start: .56, onframe: t => { r.value = t * 1000; } });
+    const label = () => { b.textContent = m.playing ? 'Pause' : 'Play'; b.setAttribute('aria-label', b.textContent + ' ' + name); };
+    b.onclick = () => { m.playing = !m.playing; label(); };
+    r.oninput = () => { m.playing = false; label(); m.render(r.value / 1000); };
+    label();
+  }
+}
+</script>
+</body>
+</html>
