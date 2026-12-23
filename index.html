@@ -69,13 +69,13 @@ footer{padding-block:36px 48px;color:var(--soft);font-size:15px}
   // if a video can't play here, draw the same scene live from its code
   const drawLive = async (id, play) => {
     engine ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'pixel-scenes.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
-    try { await engine; if (SCENES[at].id !== id) return; live?.stop(); v.hidden = true; $('live').hidden = false; live = PixelScenes.mount($('live'), id, { autoplay: play }); label(); }
+    try { await engine; if (SCENES[at].id !== id) return; live?.stop(); v.hidden = true; $('save').hidden = true; $('live').hidden = false; live = PixelScenes.mount($('live'), id, { autoplay: play }); label(); }
     catch { $('msg').textContent = 'This scene didn’t load. Reload the page to try again.'; }
   };
   const toggle = () => { if (live) { live.playing = !live.playing; label(); } else v.paused ? v.play().catch(label) : v.pause(); };
   let wants = true;
   const show = (i, play = true) => {
-    live?.stop(); live = null; $('live').hidden = true; v.hidden = false; wants = play;
+    live?.stop(); live = null; $('live').hidden = true; v.hidden = false; $('save').hidden = !downloads; wants = play;
     at = (i + SCENES.length) % SCENES.length; const s = SCENES[at];
     document.querySelector('[aria-current]')?.removeAttribute('aria-current'); document.querySelector(`[data-id="${s.id}"]`).setAttribute('aria-current', 'true');
     $('name').textContent = s.name; $('msg').textContent = ''; v.src = `loops/${s.id}.mp4`; if (play) v.play().catch(label); else v.load(); try { localStorage.setItem('scene', s.id); } catch {}
@@ -90,7 +90,7 @@ footer{padding-block:36px 48px;color:var(--soft);font-size:15px}
     catch { $('msg').textContent = 'The video wasn’t saved. Press Save video to try again.'; }
     $('save').disabled = false;
   };
-  self.claude?.use?.('downloads').then(d => { downloads = d; $('save').hidden = !d; });
+  self.claude?.use?.('downloads').then(d => { downloads = d; $('save').hidden = !d || !!live; });
   let first = 'shore-1'; try { first = localStorage.getItem('scene') || first; } catch {}
   show(by.get(first) ?? 0, !still); label();
 }
