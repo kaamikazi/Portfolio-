@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog covers</title>
+<meta name="claude:search" content="Twelve wide, looping pixel-art cover videos for a personal blog header, in four dark-fantasy moods: windswept swordsmen, a golden tree and ruined castles, a gothic moonlit city, and walled towns with giants. Preview each cover behind a blog title, choose how often it changes, and copy the code to add it to a site.">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Alegreya+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:only dark;--cover-bg:#2a1130;--cover-ink:#ffe9c8;--cover-accent:#ff7a45}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cover-bg);color:var(--cover-ink);font:19px/1.5 "Alegreya Sans",system-ui,sans-serif;transition:background 1.6s,color 1.6s}
+.w{max-width:1160px;margin:auto;padding-inline:max(18px,4vw)}
+pixel-cover{min-height:340px}
+.title{height:100%;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;padding-block:clamp(20px,4vw,56px)}
+h1,h2{font:400 clamp(30px,3.6vw,44px)/1.05 "Jacquard 24",Georgia,serif;margin:0;text-wrap:balance}
+h1{font-size:clamp(54px,8vw,112px);line-height:.9;max-width:8em}
+.title p{margin:.7em 0 0;max-width:30ch}
+.title{text-shadow:0 1px 12px var(--cover-bg),0 0 3px var(--cover-bg)}
+main{padding-block:clamp(28px,4vw,56px)}
+.now{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+.now p{margin:0}#name{font-weight:700;color:var(--cover-accent)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,select{font:700 17px/1 "Alegreya Sans",system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:0;background:var(--cover-accent);color:var(--cover-bg);cursor:pointer;transition:background 1.6s}
+select{background:color-mix(in srgb,var(--cover-ink) 16%,var(--cover-bg));color:var(--cover-ink)}
+button:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--cover-ink);outline-offset:3px}
+section{margin-top:clamp(36px,5vw,64px)}
+section>p{margin:.3em 0 1em;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 14px}
+.pick{display:flex;flex-direction:column;padding:0;background:none;color:inherit;text-align:start;font-weight:400;line-height:1.3}
+.pick i{aspect-ratio:8/3;width:100%;background:url(thumbs.webp) 0 0/100% 1200%;margin-bottom:7px}
+.pick:hover i,.pick[aria-current=true] i{outline:4px solid var(--cover-accent)}
+pre{margin:0 0 14px;padding:18px 20px;background:#0006;color:#fff6e4;overflow-x:auto;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){body,button{transition:none}}
+</style>
+</head>
+<body>
+<pixel-cover id="cover" minutes="3"><div class="w title"><h1>Your blog title</h1><p>One line about what you write goes here.</p></div></pixel-cover>
+<main class="w">
+  <div class="now">
+    <p>Now showing: <span id="name" aria-live="polite"></span></p>
+    <div class="row"><label for="mins">Change every</label><select id="mins"><option value="1">1 minute</option><option value="3" selected>3 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option></select><button id="next">Next cover</button></div>
+  </div>
+  <div id="sets"></div>
+  <section><h2>Add it to your blog</h2>
+    <p>Upload <b>pixel-cover.js</b> to your site, then paste this where the header goes. Your page can use the colours of whichever cover is showing, as this one does.</p>
+    <pre id="code" tabindex="0"></pre><button id="copy">Copy the code</button></section>
+</main>
+<script src="pixel-cover.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), cover = $('cover'), C = customElements.get('pixel-cover').covers, at = id => ['wind', 'gild', 'moon', 'wall'].indexOf(id.slice(0, 4)) * 3 + +id.slice(5) - 1;
+  const sets = [['wind', 'Wind', 'Lone swordsmen, falling leaves and tall grass.'], ['gild', 'Gild', 'Broken kingdoms, castles and a tree made of light.'], ['moon', 'Moon', 'A gothic city, lamplight and a hunter under a huge moon.'], ['wall', 'Wall', 'Walled towns, riders in cloaks and the giants outside.']];
+  $('sets').innerHTML = sets.map(([w, n, d]) => `<section><h2>${n}</h2><p>${d}</p><div class="grid">${C.filter(c => c.world === w).map(c => `<button class="pick" data-id="${c.id}"><i style="background-position:0 ${at(c.id) / 11 * 100}%"></i>${c.name}</button>`).join('')}</div></section>`).join('');
+  const mark = () => { const c = cover.cover; if (!c) return; $('name').textContent = c.name; document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-current', b.dataset.id === c.id)); };
+  const code = () => { $('code').textContent = `<script src="pixel-cover.js" defer><\/script>\n\n<pixel-cover minutes="${$('mins').value}">\n  <h1>Your blog title</h1>\n</pixel-cover>`; };
+  cover.addEventListener('coverchange', mark); mark(); code();
+  $('mins').onchange = () => { cover.setAttribute('minutes', $('mins').value); code(); }; $('next').onclick = () => cover.next();
+  $('sets').onclick = e => { const b = e.target.closest('.pick'); if (b) { cover.show(b.dataset.id); scrollTo({ top: 0, behavior: cover.still ? 'auto' : 'smooth' }); } };
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('code')); $('copy').textContent = 'Selected, now copy it'; } setTimeout(() => { $('copy').textContent = 'Copy the code'; }, 2500); };
+}
+</script>
+</body>
+</html>
