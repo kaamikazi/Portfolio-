@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Random things</title>
-<meta name="claude:search" content="A personal blog and journal. The owner writes short or long posts about their day, what they read, what they saw, experiences, philosophy and anything else, adds photos, and posts them or keeps them private. A wide pixel-art cover changes every few minutes and the page colours change with it.">
+<meta name="claude:search" content="A personal blog and journal. The owner writes short or long posts about their day, what they read, what they saw, experiences, philosophy and anything else, adds photos, and posts them or keeps them private. A wide moving cover, in pixel art or 3D, changes every few minutes and the page colours change with it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+Sans:wght@400;700&display=swap">
 <style>
@@ -12,7 +12,7 @@
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--cover-bg);color:var(--cover-ink);font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;transition:background 1.6s,color 1.6s;overflow-x:clip}
 .w{max-width:1120px;margin:auto;padding-inline:max(18px,4vw)}
-pixel-cover{height:clamp(300px,37.5vw,620px)}
+pixel-cover,scene-cover{height:clamp(300px,37.5vw,620px)}
 .head{height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-block:clamp(18px,3.5vw,48px);text-shadow:0 1px 12px var(--cover-bg),0 0 3px var(--cover-bg)}
 h1,h2{font-weight:400;text-wrap:balance;margin:0;overflow-wrap:break-word}
 h1,dialog h2{font-family:"Jacquard 24",Georgia,serif}
@@ -30,7 +30,8 @@ input,textarea{font:18px/1.5 "Alegreya Sans",system-ui,sans-serif;width:100%;min
 #find{max-width:340px;margin:18px 0 0}
 main{padding-block:14px 80px;min-height:60vh}
 .post{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:8px 30px;margin-top:40px;color:inherit;text-decoration:none}
-.pic{aspect-ratio:8/3;background-size:100% 1200%;image-rendering:pixelated;width:100%}
+.pic{aspect-ratio:8/3;background:url(covers/thumbs.webp) 0 0/100% 1200%;image-rendering:pixelated;width:100%}
+.three .pic{background-image:url(covers3d/thumbs.webp);image-rendering:auto}
 .post img.pic{aspect-ratio:3/2;object-fit:cover;image-rendering:auto}
 .when{color:var(--cover-accent);font-weight:700;margin:0}.when span{color:var(--dim);font-weight:400}
 .post h2,article h2{font:700 30px/1.15 Alegreya,Georgia,serif;margin:2px 0 4px}.post:hover h2,.post:hover .cut{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -90,6 +91,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
   <label for="sname">Blog name<input id="sname" maxlength="60" autocomplete="off"></label>
   <label for="sline">Line under the name<input id="sline" maxlength="140" autocomplete="off"></label>
   <label for="smins">Minutes each cover stays<input id="smins" type="number" min="1" max="120" inputmode="numeric"></label>
+  <div class="wrap" role="group" aria-label="Cover style"><button type="button" id="spixel">Pixel art</button><button type="button" id="sthree">3D</button></div>
   <div class="wrap" id="moods" role="group" aria-label="Covers to use"></div>
   <p class="err" id="seterr" role="alert" hidden></p>
   <div class="row send"><button class="go" id="setsave">Save</button><button type="button" id="setclose">Close</button></div>
@@ -98,13 +100,13 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
 <script src="covers/pixel-cover.js"></script>
 <script>
 {
-  const $ = id => document.getElementById(id), cover = $('cover'), COVERS = customElements.get('pixel-cover').covers, el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
+  const $ = id => document.getElementById(id), COVERS = customElements.get('pixel-cover').covers, el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null)); return e; };
   // name, what the title box asks, what the text box asks, scene shown on the first page
   const KINDS = { day: ['My day', 'Title', 'What happened today?', 'wall-3'], read: ['Read', 'Book, article or author', 'What stayed with you?', 'wind-2'], saw: ['Saw', 'Film, show, place or thing', 'What did you see?', 'gild-3'], lived: ['Experience', 'Title', 'What was it like?', 'gild-1'], think: ['Philosophy', 'Title', 'What are you thinking about?', 'moon-3'], other: ['Everything else', 'Title', 'Say anything.', 'moon-2'] };
   const kindOf = p => KINDS[p.kind] ? p.kind : 'other', sceneOf = p => COVERS.some(c => c.id === p.scene) ? p.scene : KINDS[kindOf(p)][3], okId = s => typeof s === 'string' && /^[\w.:~-]{4,200}$/.test(s), store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-  const scene = (id, cls = 'pic') => { const i = ['wind', 'gild', 'moon', 'wall'].indexOf(id.slice(0, 4)) * 3 + +id.slice(5) - 1, e = el('span', { className: cls }); e.style.cssText = `display:block;background-image:url(covers/thumbs.webp);background-position:0 ${i / 11 * 100}%`; return e; };
+  const scene = (id, cls = 'pic') => { const i = ['wind', 'gild', 'moon', 'wall'].indexOf(id.slice(0, 4)) * 3 + +id.slice(5) - 1, e = el('span', { className: cls }); e.style.cssText = `display:block;background-position:0 ${i / 11 * 100}%`; return e; };
   const date = (ms, long) => new Date(ms).toLocaleDateString(undefined, long ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' });
-  let db = null, assets = null, owner = false, open = [], hidden = [], ready = false, kind = '', shown = 12, site = {};
+  let cover = $('cover'), look = 'pixel', db = null, assets = null, owner = false, open = [], hidden = [], ready = false, kind = '', shown = 12, site = {};
 
   // ---- reading ----
   const all = () => { const pub = new Set(open.map(p => p.id)); return [...open, ...hidden.filter(p => !pub.has(p.id))].sort((a, b) => b.at - a.at); };
@@ -167,12 +169,16 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:
   $('penform').onsubmit = e => { e.preventDefault(); send(false); }; $('keep').onclick = () => send(true);
 
   // ---- name and covers ----
+  // swaps the cover at the top between pixel art and 3D; the 3D files load only when they are wanted
+  let no3d = false;
+  const restyle = async want => { if (no3d) want = 'pixel'; if (want === look) return; look = want; if (want === '3d') { try { await import('./covers3d/scene-cover.js'); } catch { if (look === '3d') look = 'pixel'; return; } if (look !== '3d') return; } const old = cover, c = document.createElement(want === '3d' ? 'scene-cover' : 'pixel-cover'); for (const a of ['minutes', 'themes']) if (old.hasAttribute(a)) c.setAttribute(a, old.getAttribute(a)); old.removeAttribute('id'); c.id = 'cover'; c.paused = old.paused; cover = c; c.addEventListener('coverfail', () => { no3d = true; $('sthree').textContent = '3D (not on this device)'; restyle('pixel'); }); c.append(...old.childNodes); old.replaceWith(c); document.body.classList.toggle('three', want === '3d'); draw(); };
+  let pick = 'pixel'; const pickStyle = p => { pick = p; $('spixel').setAttribute('aria-pressed', p !== '3d'); $('sthree').setAttribute('aria-pressed', p === '3d'); }; $('spixel').onclick = () => pickStyle('pixel'); $('sthree').onclick = () => pickStyle('3d');
   const MOODS = { wind: 'Swordsmen', gild: 'Golden kingdom', moon: 'Gothic city', wall: 'Walled towns' };
   $('moods').append(...Object.entries(MOODS).map(([k, n]) => el('label', { className: 'tick' }, el('input', { type: 'checkbox', id: 'm-' + k }), n)));
-  const dress = s => { site = s; if (typeof s.name === 'string' && s.name) $('name').textContent = s.name; if (typeof s.line === 'string') $('line').textContent = s.line; cover.setAttribute('minutes', Math.min(120, Math.max(1, +s.minutes || 3))); cover.setAttribute('themes', Array.isArray(s.moods) ? s.moods.filter(m => MOODS[m]).join(' ') : ''); draw(); };
-  $('setup').onclick = () => { $('sname').value = $('name').textContent; $('sline').value = $('line').textContent; $('smins').value = cover.getAttribute('minutes'); const m = Array.isArray(site.moods) && site.moods.length ? site.moods : Object.keys(MOODS); for (const k in MOODS) $('m-' + k).checked = m.includes(k); $('seterr').hidden = true; $('set').showModal(); };
+  const dress = s => { site = s; if (typeof s.name === 'string' && s.name) $('name').textContent = s.name; if (typeof s.line === 'string') $('line').textContent = s.line; cover.setAttribute('minutes', Math.min(120, Math.max(1, +s.minutes || 3))); cover.setAttribute('themes', Array.isArray(s.moods) ? s.moods.filter(m => MOODS[m]).join(' ') : ''); restyle(s.style === '3d' ? '3d' : 'pixel'); draw(); };
+  $('setup').onclick = () => { $('sname').value = $('name').textContent; $('sline').value = $('line').textContent; $('smins').value = cover.getAttribute('minutes'); pickStyle(site.style === '3d' ? '3d' : 'pixel'); const m = Array.isArray(site.moods) && site.moods.length ? site.moods : Object.keys(MOODS); for (const k in MOODS) $('m-' + k).checked = m.includes(k); $('seterr').hidden = true; $('set').showModal(); };
   $('setclose').onclick = () => $('set').close();
-  $('setform').onsubmit = async e => { e.preventDefault(); const s = { name: $('sname').value.trim() || 'Random things', line: $('sline').value.trim(), minutes: Math.min(120, Math.max(1, +$('smins').value || 3)), moods: Object.keys(MOODS).filter(k => $('m-' + k).checked) }; $('setsave').disabled = true; try { await db.doc('site/about').set(s); dress(s); $('set').close(); } catch { $('seterr').textContent = 'That did not save. Check your connection and try again.'; $('seterr').hidden = false; } $('setsave').disabled = false; };
+  $('setform').onsubmit = async e => { e.preventDefault(); const s = { name: $('sname').value.trim() || 'Random things', line: $('sline').value.trim(), style: pick, minutes: Math.min(120, Math.max(1, +$('smins').value || 3)), moods: Object.keys(MOODS).filter(k => $('m-' + k).checked) }; $('setsave').disabled = true; try { await db.doc('site/about').set(s); dress(s); $('set').close(); } catch { $('seterr').textContent = 'That did not save. Check your connection and try again.'; $('seterr').hidden = false; } $('setsave').disabled = false; };
 
   // ---- start ----
   try { const s = JSON.parse(store.get('blog-site')); if (s) dress(s); } catch {}
