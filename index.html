@@ -4,68 +4,95 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel scenes</title>
-<meta name="claude:search" content="Four looping pixel-art animations drawn in code: a beach walk at low tide, a rowing boat among floating lanterns, a rainy zebra crossing and a kite over a windy meadow. Painterly, dithered, high-angle hi-bit style. Each picture can be played, paused and scrubbed.">
+<meta name="claude:search" content="A gallery of 200 looping pixel-art animations drawn in code, each one minute long: shores, lantern lakes, rainy streets, meadows, snow, rivers, trains, night camps, deserts and open sea. Painterly, dithered, high-angle hi-bit style. Pick a scene to watch it large, step through the set, and save it as an MP4 video loop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Figtree:wght@400;600&display=swap">
 <style>
-:root{color-scheme:only light}
+:root{color-scheme:only dark;--bg:#1b1a4c;--deep:#121136;--ink:#fff0c4;--soft:#c9bfd8;--hot:#ffb85c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#f2c795;color:#33254a;font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-section{background:var(--bg);color:var(--ink);padding:clamp(20px,3.5vw,52px) max(4vw,16px)}
-.in{max-width:1240px;margin:auto;display:grid;gap:clamp(16px,3vw,44px);align-items:end}
-canvas{display:block;width:100%;aspect-ratio:4/3;image-rendering:pixelated;background:#222}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font:500 clamp(34px,5vw,50px)/1.05 "Pixelify Sans",ui-monospace,monospace;margin:0;text-wrap:balance}
-h1{max-width:1240px;margin:0 auto clamp(16px,2.4vw,28px)}
-h2{font-size:clamp(28px,3.6vw,40px)}
-p{margin:.5em 0 1em;max-width:44ch}
-.bar{display:flex;gap:14px;align-items:center}
-button{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:44px;width:92px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
-button:hover{opacity:.86}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-input{flex:1;height:44px;margin:0;appearance:none;background:none;cursor:pointer}
-input::-webkit-slider-runnable-track{height:4px;background:var(--ink)}
-input::-moz-range-track{height:4px;background:var(--ink)}
-input::-webkit-slider-thumb{appearance:none;width:16px;height:24px;margin-top:-10px;background:var(--ink);border:3px solid var(--bg);outline:2px solid var(--ink)}
-input::-moz-range-thumb{width:12px;height:20px;border-radius:0;background:var(--ink);border:3px solid var(--bg);outline:2px solid var(--ink)}
-@media(min-width:900px){.in{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}section:nth-of-type(even) .in{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr)}section:nth-of-type(even) canvas{order:2}}
+h2{font-size:clamp(26px,3.2vw,36px)}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--deep);padding-block:clamp(16px,2.6vw,36px)}
+.stage{display:grid;gap:clamp(14px,2.4vw,36px);align-items:end}
+[hidden]{display:none!important}
+video,canvas{display:block;width:100%;aspect-ratio:4/3;background:#0b0a26;image-rendering:pixelated;cursor:pointer}
+.side h1{margin-bottom:.5em}
+.side p{margin:.35em 0 1em;color:var(--soft);max-width:40ch}
+#name{font-size:clamp(24px,2.6vw,32px);color:var(--hot)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+button,.save{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--ink);color:var(--deep);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button.alt{background:#34327a;color:var(--ink)}
+button:hover{filter:brightness(1.12)}button[disabled]{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#msg{min-height:1.5em;margin:.7em 0 0;color:var(--soft)}
+nav{position:sticky;top:0;z-index:2;background:var(--hot);overflow-x:auto;scrollbar-width:none}
+nav div{display:flex;gap:4px}
+nav a{flex:none;color:var(--deep);font-weight:600;text-decoration:none;padding:12px 12px;white-space:nowrap}
+nav a:hover{background:#ffd890}
+section{padding-block:clamp(22px,3vw,44px) 6px}
+section p{margin:.2em 0 .9em;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:14px 12px}
+.card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0;min-height:0;background:none;color:var(--ink);text-align:start;font:400 14px/1.3 Figtree,system-ui,sans-serif}
+.card i{display:block;aspect-ratio:4/3;background-size:500% 400%;image-rendering:pixelated;margin-bottom:6px}
+.card:hover i,.card[aria-current=true] i{outline:4px solid var(--hot);outline-offset:0}
+footer{padding-block:36px 48px;color:var(--soft);font-size:15px}
+@media(min-width:860px){.stage{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr)}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 16px}}
 </style>
 </head>
 <body>
-<main>
-<section style="--bg:#f2c795;--ink:#33254a">
-  <h1>Pixel scenes</h1>
-  <div class="in"><canvas id="tide" role="img" aria-label="Pixel art seen from above: a person in a red jumper and a small dog walk along a beach while waves wash in"></canvas>
-  <div><h2>Low tide</h2><p>A walk along the wet sand with the dog. The waves slowly take back the footprints.</p></div></div>
-</section>
-<section style="--bg:#1b1a4c;--ink:#ffdca0">
-  <div class="in"><canvas id="lanterns" role="img" aria-label="Pixel art seen from above: a rowing boat on a dark lake among floating paper lanterns, koi and lily pads"></canvas>
-  <div><h2>Lantern night</h2><p>Paper lanterns drift across the lake. Wherever their light lands, you can see the koi.</p></div></div>
-</section>
-<section style="--bg:#3a4470;--ink:#fff0c4">
-  <div class="in"><canvas id="rain" role="img" aria-label="Pixel art seen from above: people with umbrellas use a zebra crossing in the rain while a green car waits"></canvas>
-  <div><h2>After you</h2><p>A car stops in the rain and waits for a red umbrella and a yellow one to cross.</p></div></div>
-</section>
-<section style="--bg:#c3c35c;--ink:#23304a">
-  <div class="in"><canvas id="kite" role="img" aria-label="Pixel art seen from above: a child flies a red kite in a windy meadow while a white dog chases its shadow"></canvas>
-  <div><h2>First kite</h2><p>Gusts roll over the meadow, and the dog is sure it can catch the kite’s shadow.</p></div></div>
-</section>
-</main>
-<script src="pixel-scenes.js"></script>
+<header><div class="w stage" id="top">
+  <div id="screen"><video id="v" loop muted playsinline aria-describedby="name"></video><canvas id="live" hidden role="img" aria-describedby="name"></canvas></div>
+  <div class="side">
+    <h1>Pixel scenes</h1>
+    <h2 id="name" aria-live="polite">Low tide</h2>
+    <p>One of 200 animated scenes. Each is a one-minute loop with no visible join.</p>
+    <div class="row"><button id="play">Pause</button><button id="save" hidden>Save video</button><button id="prev" class="alt" aria-label="Previous scene">Back</button><button id="next" class="alt" aria-label="Next scene">Next</button><button id="any" class="alt">Surprise me</button></div>
+    <p id="msg" role="status"></p>
+  </div>
+</div></header>
+<nav aria-label="Settings"><div class="w" id="nav"></div></nav>
+<main class="w" id="all"></main>
+<footer class="w">Every picture is drawn by code, with no image files or stock art. Each setting has 20 variations with their own layout, people, weather and time of day.</footer>
+<script src="scenes.js"></script>
 <script>
 {
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for (const cv of document.querySelectorAll('canvas')) {
-    const name = cv.closest('.in').querySelector('h2').textContent;
-    const bar = document.createElement('div'); bar.className = 'bar';
-    const b = document.createElement('button'), r = document.createElement('input');
-    b.id = cv.id + '-play'; r.id = cv.id + '-o'; r.type = 'range'; r.max = 1000; r.setAttribute('aria-label', 'Position in ' + name);
-    bar.append(b, r); cv.nextElementSibling.append(bar);
-    const m = PixelScenes.mount(cv, cv.id, { autoplay: !still, start: .56, onframe: t => { r.value = t * 1000; } });
-    const label = () => { b.textContent = m.playing ? 'Pause' : 'Play'; b.setAttribute('aria-label', b.textContent + ' ' + name); };
-    b.onclick = () => { m.playing = !m.playing; label(); };
-    r.oninput = () => { m.playing = false; label(); m.render(r.value / 1000); };
-    label();
-  }
+  const $ = id => document.getElementById(id), v = $('v');
+  const SETS = [['shore', 'Shore', 'Walkers, dogs, and waves that wash out their footprints.'], ['lake', 'Lantern lake', 'Floating lanterns, koi, swans and rowing boats after dark.'], ['street', 'Street', 'Cars wait while umbrellas cross in rain, snow or falling blossom.'], ['meadow', 'Meadow', 'Kites, flocks, cyclists and balloons over grass in the wind.'], ['snow', 'Snow', 'Cabins, frozen ponds and deer, with tracks that slowly fill in.'], ['river', 'River', 'Canoes, rafts, ducks and paper boats drift under a footbridge.'], ['rail', 'Railway', 'Steam, express and freight trains cross patchwork farmland.'], ['camp', 'Night camp', 'Campfires, tents and camper vans in a clearing.'], ['desert', 'Desert', 'Camel trains and walkers crossing the dunes.'], ['sea', 'Open sea', 'Sailing boats, whales, rays and dolphins, seen from above.']];
+  const by = new Map(SCENES.map((s, i) => [s.id, i]));
+  $('nav').innerHTML = SETS.map(([id, n]) => `<a href="#${id}">${n}</a>`).join('');
+  $('all').innerHTML = SETS.map(([id, n, d]) => `<section id="${id}"><h2>${n}</h2><p>${d}</p><div class="grid">${SCENES.filter(s => s.id.startsWith(id + '-')).map((s, i) => `<button class="card" data-id="${s.id}"><i style="background-image:url(thumbs/${id}.webp);background-position:${i % 5 * 25}% ${(i / 5 | 0) * 100 / 3}%"></i>${s.name}</button>`).join('')}</div></section>`).join('');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let at = 0, downloads = null, live = null, engine = null;
+  const label = () => { $('play').textContent = (live ? !live.playing : v.paused) ? 'Play' : 'Pause'; };
+  // if a video can't play here, draw the same scene live from its code
+  const drawLive = async (id, play) => {
+    engine ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'pixel-scenes.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+    try { await engine; if (SCENES[at].id !== id) return; live?.stop(); v.hidden = true; $('live').hidden = false; live = PixelScenes.mount($('live'), id, { autoplay: play }); label(); }
+    catch { $('msg').textContent = 'This scene didn’t load. Reload the page to try again.'; }
+  };
+  const toggle = () => { if (live) { live.playing = !live.playing; label(); } else v.paused ? v.play().catch(label) : v.pause(); };
+  let wants = true;
+  const show = (i, play = true) => {
+    live?.stop(); live = null; $('live').hidden = true; v.hidden = false; wants = play;
+    at = (i + SCENES.length) % SCENES.length; const s = SCENES[at];
+    document.querySelector('[aria-current]')?.removeAttribute('aria-current'); document.querySelector(`[data-id="${s.id}"]`).setAttribute('aria-current', 'true');
+    $('name').textContent = s.name; $('msg').textContent = ''; v.src = `loops/${s.id}.mp4`; if (play) v.play().catch(label); else v.load(); try { localStorage.setItem('scene', s.id); } catch {}
+  };
+  v.onplay = v.onpause = label; v.onerror = () => drawLive(SCENES[at].id, wants);
+  v.onclick = $('live').onclick = $('play').onclick = toggle;
+  $('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1); $('any').onclick = () => show(at + 1 + Math.floor(Math.random() * (SCENES.length - 1)));
+  $('all').onclick = e => { const c = e.target.closest('.card'); if (c) { show(by.get(c.dataset.id)); $('top').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); } };
+  $('save').onclick = async () => {
+    const s = SCENES[at]; $('save').disabled = true; $('msg').textContent = 'Getting the video…';
+    try { const r = await fetch(`loops/${s.id}.mp4`); if (!r.ok) throw 0; await downloads.save({ filename: `${s.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${s.id}.mp4`, data: await r.blob() }); $('msg').textContent = 'Saved.'; }
+    catch { $('msg').textContent = 'The video wasn’t saved. Press Save video to try again.'; }
+    $('save').disabled = false;
+  };
+  self.claude?.use?.('downloads').then(d => { downloads = d; $('save').hidden = !d; });
+  let first = 'shore-1'; try { first = localStorage.getItem('scene') || first; } catch {}
+  show(by.get(first) ?? 0, !still); label();
 }
 </script>
 </body>
