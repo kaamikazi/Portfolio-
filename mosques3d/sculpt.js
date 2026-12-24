@@ -1,0 +1,33 @@
+/* Sculpting: many soft volumes blended into one skin. The same tool that shapes the figures on the 3D covers. */
+import { T, Build, TAU, clamp, mix, sm, rng, fbm, rgb } from './kit.js';
+
+export class Sculpt {
+  constructor(cell = .01) { this.h = cell; this.l = []; }
+  // a volume that narrows from a (radius ra) to b (radius rb). o: k softness of the join, mat, ez depth squash, lo/hi flat cuts, cut=1 carves,
+  // pleat [how many, how deep, from which height down], fold [how many along it, how deep]
+  cone(a, b, ra, rb, c, o = {}) { const ez = o.ez || 1, z0 = (a[2] + b[2]) / 2, k = o.k ?? .03, m = k + this.h * 2.5 + (o.pleat ? o.pleat[1] * 2 : 0) + (o.fold ? o.fold[1] * 2 : 0), s = Math.max(1, ez), lo = [0, 1, 2].map(i => Math.min(a[i] - ra * (i > 1 ? s : 1), b[i] - rb * (i > 1 ? s : 1)) - m), hi = [0, 1, 2].map(i => Math.max(a[i] + ra * (i > 1 ? s : 1), b[i] + rb * (i > 1 ? s : 1)) + m); if (o.lo != null) lo[1] = Math.max(lo[1], o.lo - m); if (o.hi != null) hi[1] = Math.min(hi[1], o.hi + m); this.l.push({ t: 0, a, b, ra, rb, ez, z0, k, lo, hi, o, c: rgb(c), mat: o.mat || 0 }); return this; }
+  chain(p, c, o) { for (let i = 1; i < p.length; i++) this.cone(p[i - 1], p[i], p[i - 1][3], p[i][3], c, o); return this; }
+  // a rounded lump; rx and rz tilt it
+  egg(p, r, c, o = {}) { const k = o.k ?? .03, R = Math.max(...r), m = k + this.h * 2.5, e = o.rx || o.rz || o.ry; this.l.push({ t: 1, a: p, r, k, o, lo: p.map((v, i) => v - (e ? R : r[i]) - m), hi: p.map((v, i) => v + (e ? R : r[i]) + m), c: rgb(c), mat: o.mat || 0, q: e ? new T.Matrix3().setFromMatrix4(new T.Matrix4().makeRotationFromEuler(new T.Euler(o.rx || 0, o.ry || 0, o.rz || 0))).transpose().elements : null }); return this; }
+  get geo() {
+    const h = this.h, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const p of this.l) if (!p.o.cut) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p.lo[i]); hi[i] = Math.max(hi[i], p.hi[i]); }
+    const n = [0, 1, 2].map(i => Math.ceil((hi[i] - lo[i]) / h) + 2), [X, Y, Z] = n, XY = X * Y, F = new Float32Array(XY * Z).fill(9), W = new Float32Array(XY * Z).fill(9), I = new Uint16Array(XY * Z);
+    this.l.forEach((p, id) => { const s = [0, 1, 2].map(i => clamp(Math.floor((p.lo[i] - lo[i]) / h), 0, n[i] - 1)), e = [0, 1, 2].map(i => clamp(Math.ceil((p.hi[i] - lo[i]) / h), 0, n[i] - 1)), { o, k, a } = p; let bx, by, bz, l2, rr, a2, il, az, iz;
+      if (!p.t) { iz = 1 / p.ez; az = p.z0 + (a[2] - p.z0) * iz; bx = p.b[0] - a[0]; by = p.b[1] - a[1]; bz = (p.b[2] - a[2]) * iz; l2 = bx * bx + by * by + bz * bz || 1e-9; rr = p.ra - p.rb; a2 = l2 - rr * rr; il = 1 / l2; }
+      const small = p.t ? Math.min(...p.r) : Math.min(1, p.ez), q = p.q, [r0, r1, r2] = p.r || [], pl = o.pleat, fo = o.fold;
+      for (let kz = s[2]; kz <= e[2]; kz++) for (let j = s[1]; j <= e[1]; j++) { const y = lo[1] + j * h, z = lo[2] + kz * h; for (let i = s[0], at = kz * XY + j * X + i; i <= e[0]; i++, at++) { const x = lo[0] + i * h; let d;
+        if (p.t) { let u = x - a[0], v = y - a[1], w = z - a[2]; if (q) { const A = q[0] * u + q[3] * v + q[6] * w, B = q[1] * u + q[4] * v + q[7] * w; w = q[2] * u + q[5] * v + q[8] * w; u = A; v = B; } const g = Math.sqrt((u / r0) ** 2 + (v / r1) ** 2 + (w / r2) ** 2); d = g < .2 ? -small : (g - 1) * g / (Math.sqrt((u / r0 / r0) ** 2 + (v / r1 / r1) ** 2 + (w / r2 / r2) ** 2)); }
+        else { const px = x - a[0], py = y - a[1], pz = p.z0 + (z - p.z0) * iz - az, yy = px * bx + py * by + pz * bz, zz = yy - l2, vx = px * l2 - bx * yy, vy = py * l2 - by * yy, vz = pz * l2 - bz * yy, x2 = vx * vx + vy * vy + vz * vz, y2 = yy * yy * l2, z2 = zz * zz * l2, K = Math.sign(rr) * rr * rr * x2; d = Math.sign(zz) * a2 * z2 > K ? Math.sqrt(x2 + z2) * il - p.rb : Math.sign(yy) * a2 * y2 < K ? Math.sqrt(x2 + y2) * il - p.ra : (Math.sqrt(x2 * a2 * il) + yy * rr) * il - p.ra; d *= small;
+          if (pl) { const g = clamp((pl[2] - y) / .35), f = clamp(yy * il); d += pl[1] * g * Math.sin(Math.atan2(x - a[0] - bx * f, z - a[2] - bz * f) * pl[0] + Math.sin(y * 7) * .7); } if (fo) { const f = yy * il; d += fo[1] * Math.sin(f * fo[0] * 6.28 + Math.sin(px * 31 + pz * 23) * 1.3) * (.5 + .5 * Math.sin(px * 17 - pz * 21 + f * 5)); } }
+        if (o.lo != null && o.lo - y > d) d = o.lo - y; if (o.hi != null && y - o.hi > d) d = y - o.hi;
+        const f = F[at]; if (o.cut) { const m = Math.max(k - Math.abs(f + d), 0); F[at] = Math.max(f, -d) + (k ? m * m * .25 / k : 0); if (o.paint && d < h) I[at] = id; continue; }
+        if (d < W[at]) { W[at] = d; I[at] = id; } if (k) { const m = Math.max(k - Math.abs(f - d), 0); F[at] = Math.min(f, d) - m * m * .25 / k; } else if (d < f) F[at] = d; } } });
+    // one point in every cell the surface passes through, joined into faces
+    const P = [], N = [], C = [], E = [], U = [], ix = [], V = new Int32Array(XY * Z), c8 = new Float32Array(8), D = [0, 1, X, X + 1, XY, XY + 1, XY + X, XY + X + 1], ed = [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]]; let nv = 0;
+    for (let k = 0; k < Z - 1; k++) for (let j = 0; j < Y - 1; j++) for (let i = 0, at = k * XY + j * X; i < X - 1; i++, at++) { let mask = 0; for (let q = 0; q < 8; q++) { const f = c8[q] = F[at + D[q]]; if (f < 0) mask |= 1 << q; } if (!mask || mask === 255) continue; let x = 0, y = 0, z = 0, m = 0; for (const [a, b] of ed) { const A = c8[a], B = c8[b]; if ((A < 0) === (B < 0)) continue; const t = A / (A - B); x += mix(a & 1, b & 1, t); y += mix(a >> 1 & 1, b >> 1 & 1, t); z += mix(a >> 2, b >> 2, t); m++; } x /= m; y /= m; z /= m;
+      let nx = 0, ny = 0, nz = 0; for (let q = 0; q < 8; q++) { nx += (q & 1 ? 1 : -1) * c8[q]; ny += (q & 2 ? 1 : -1) * c8[q]; nz += (q & 4 ? 1 : -1) * c8[q]; } const l = Math.hypot(nx, ny, nz) || 1, near = at + (x > .5 ? 1 : 0) + (y > .5 ? X : 0) + (z > .5 ? XY : 0), p = this.l[I[near]]; V[at] = ++nv; P.push(lo[0] + (i + x) * h, lo[1] + (j + y) * h, lo[2] + (k + z) * h); N.push(nx / l, ny / l, nz / l); C.push(...p.c); E.push(p.mat, 0, p.o.sc || 1); U.push(0, 0);
+      const s = c8[0] < 0, face = (a, b, c, e, f) => { if (!a || !b || !c || !e) return; f ? ix.push(a - 1, b - 1, c - 1, a - 1, c - 1, e - 1) : ix.push(a - 1, c - 1, b - 1, a - 1, e - 1, c - 1); };
+      if (s !== c8[1] < 0 && j && k) face(V[at], V[at - X], V[at - X - XY], V[at - XY], !s); if (s !== c8[2] < 0 && i && k) face(V[at], V[at - XY], V[at - 1 - XY], V[at - 1], !s); if (s !== c8[4] < 0 && i && j) face(V[at], V[at - 1], V[at - 1 - X], V[at - X], !s); }
+    const g = new T.BufferGeometry(), f = (n, a, s) => g.setAttribute(n, new T.Float32BufferAttribute(a, s)); f('position', P, 3); f('normal', N, 3); f('color', C, 3); f('ex', E, 3); f('tx', U, 2); g.setIndex(ix); return g; }
+}
+

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mosques in 3D</title>
+<meta name="claude:search" content="Six moving 3D scenes of mosques and Muslim life made with Three.js: rows praying in a tiled courtyard at sunset, sujud in a hall of striped arches, a traveller making dua in the desert, a man looking up at the Milky Way, pilgrims circling the Kaaba at night, and iftar in a lantern-lit lane. The camera drifts and follows the mouse or a finger. Watch each one large or full screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{color-scheme:only dark;--cover-bg:#14263f;--cover-ink:#f8eed8;--cover-accent:#f0b45a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cover-bg);color:var(--cover-ink);font:17px/1.5 Figtree,system-ui,sans-serif;transition:background 1.4s,color 1.4s}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+mosque-scene{height:min(56.25vw,80vh);min-height:300px}
+mosque-scene:fullscreen{height:100vh}
+h1{font:500 clamp(30px,4.6vw,56px)/1.05 "Reem Kufi",Georgia,serif;margin:0;text-wrap:balance}
+.now{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;padding-block:clamp(20px,3vw,34px)}
+.now p{margin:.4em 0 0;max-width:52ch}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:600 16px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:0;background:var(--cover-accent);color:var(--cover-bg);cursor:pointer;transition:background 1.4s}
+.alt{background:color-mix(in srgb,var(--cover-ink) 16%,var(--cover-bg));color:var(--cover-ink)}
+button:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--cover-ink);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;padding-bottom:clamp(36px,5vw,64px)}
+.pick{display:block;padding:0;min-height:0;background:none;color:inherit;text-align:start;font-weight:400;line-height:1.35}
+.pick img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:9px}
+.pick:hover img,.pick[aria-current=true] img{outline:4px solid var(--cover-accent)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.pick{font-size:15px}}
+@media(prefers-reduced-motion:reduce){body,button{transition:none}}
+</style>
+</head>
+<body>
+<mosque-scene id="scene" scene="courtyard"></mosque-scene>
+<main class="w">
+  <div class="now">
+    <div aria-live="polite"><h1 id="name">Courtyard at sunset</h1><p id="about">Rows stand together before a tiled doorway as the light goes gold.</p><p id="sorry" hidden>This browser can’t draw 3D, so you are seeing still pictures.</p></div>
+    <div class="row"><button id="next">Next scene</button><button id="pause" class="alt">Pause</button><button id="full" class="alt">Full screen</button></div>
+  </div>
+  <div class="grid" id="all"></div>
+</main>
+<script type="module">
+import './mosque-scene.js';
+{
+  const $ = id => document.getElementById(id), s = $('scene'), L = customElements.get('mosque-scene').scenes;
+  $('all').innerHTML = L.map(c => `<button class="pick" data-id="${c.id}"><img src="stills/${c.id}-s.webp" width="640" height="360" alt="">${c.name}</button>`).join('');
+  const mark = c => { $('name').textContent = c.name; $('about').textContent = c.about; document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-current', b.dataset.id === c.id)); };
+  const go = f => { f(); mark(s.due); s.tell(s.due, 1); };
+  mark(s.due); s.addEventListener('scenechange', e => mark(e.detail)); s.addEventListener('scenefail', () => { $('sorry').hidden = false; $('pause').hidden = true; });
+  $('next').onclick = () => go(() => s.next()); $('pause').onclick = () => { s.paused = !s.paused; $('pause').textContent = s.paused ? 'Play' : 'Pause'; }; if (s.still) $('pause').hidden = true;
+  $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen()).catch(() => {}); if (!s.requestFullscreen) $('full').hidden = true;
+  $('all').onclick = e => { const b = e.target.closest('.pick'); if (b) { go(() => s.show(b.dataset.id)); scrollTo({ top: 0, behavior: s.still ? 'auto' : 'smooth' }); } };
+  addEventListener('keydown', e => { if (e.target.closest?.('input,textarea') || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') go(() => s.next()); if (e.key === 'ArrowLeft') go(() => s.next(-1)); });
+}
+</script>
+</body>
+</html>
