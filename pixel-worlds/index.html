@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel worlds</title>
+<meta name="claude:search" content="A gallery of 12 looping pixel-art fantasy scenes, each one minute long: a red dragon circling a mountain castle, a sea serpent over a ship in a storm, a giant tree with a village at its roots, floating islands, a dwarf king’s hall, a crystal cave, a volcano fortress, a wizard’s tower under a huge moon and a drowned city. Pick a world to watch it large, go full screen, or save it as a video or a wallpaper picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600&family=Alegreya+Sans:wght@400;700&display=swap">
+<style>
+/* the colours are the first scene's own dusk: sky violet, cloud peach, dragon red */
+:root{color-scheme:only dark;--bg:#352a5c;--deep:#211a40;--ink:#fff3e6;--soft:#d9cbe6;--hot:#ffb27a;--red:#c8321e}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1272px;margin:auto;padding-inline:16px}
+[hidden]{display:none!important}
+#screen{background:var(--deep);display:flex;justify-content:center;align-items:center}
+video{display:block;width:min(100%,calc(78svh*16/9));aspect-ratio:16/9;background:var(--deep);cursor:pointer}
+#screen:fullscreen video{width:min(100vw,calc(100vh*16/9))}
+.bar{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-block:20px}
+h1,h2{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,46px)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 17px/1 "Alegreya Sans",system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:3px;background:#51427f;color:var(--ink);cursor:pointer}
+button:hover{background:#65539a}
+#play{background:var(--red)}#play:hover{background:#de4630}
+button[disabled]{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+#msg{margin:0;padding-bottom:16px;color:var(--soft)}#msg:empty{display:none}
+main{background:var(--deep);padding-block:40px 56px}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;align-items:start}
+.card{display:block;padding:0;background:none;border-radius:0;text-align:start;font:400 16px/1.25 "Alegreya Sans",system-ui,sans-serif}
+.card:hover{background:none;color:var(--hot)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:8px;background:var(--bg);border-radius:3px}
+.card[aria-current=true]{color:var(--hot)}.card[aria-current=true] img{outline:4px solid var(--hot)}
+footer{background:var(--deep);padding-bottom:40px;color:var(--soft);font-size:16px}footer p{margin:0}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}.card{font-size:18px}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="screen"><video id="v" loop muted playsinline aria-describedby="name"></video></div>
+  <div class="w">
+    <div class="bar">
+      <h1 id="name" aria-live="polite">The dragon above the mountain keep</h1>
+      <div class="row"><button id="play">Pause</button><button id="prev" aria-label="Previous world">Back</button><button id="next" aria-label="Next world">Next</button><button id="full" hidden>Full screen</button><button id="save" hidden>Save video</button><button id="wall" hidden>Save wallpaper</button></div>
+    </div>
+    <p id="msg" role="status"></p>
+  </div>
+</header>
+<main><div class="w"><h2>Twelve pixel worlds</h2><div class="grid" id="all"></div></div></main>
+<footer><div class="w"><p>Every world loops once a minute. All of them are original and drawn by code.</p></div></footer>
+<script src="list.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), v = $('v'), n = WORLDS.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('all').innerHTML = WORLDS.map((s, i) => `<button class="card" data-i="${i}"><img src="thumbs/${s.id}.webp" width="640" height="360" loading="lazy" alt="">${s.name}</button>`).join('');
+  const cards = [...document.querySelectorAll('.card')];
+  let at = 0, downloads = null, broken = false;
+  const label = () => { $('play').textContent = v.paused ? 'Play' : 'Pause'; };
+  const show = (i, play = true) => {
+    at = (i + n) % n; broken = false; const s = WORLDS[at];
+    cards.forEach((c, k) => k === at ? c.setAttribute('aria-current', 'true') : c.removeAttribute('aria-current'));
+    $('name').textContent = s.name; $('msg').textContent = ''; $('play').hidden = false; $('save').hidden = !downloads;
+    v.poster = `stills/${s.id}.webp`; v.src = `loops/${s.id}.mp4`; if (play) v.play().catch(label); else v.load();
+    try { localStorage.setItem('worlds', s.id); } catch {}
+  };
+  v.onplay = v.onpause = label;
+  // without its video a world still shows as a full-size picture
+  v.onerror = () => { broken = true; $('play').hidden = $('save').hidden = true; $('msg').textContent = 'The video didn’t load, so this is a still picture. Reload the page to try again.'; };
+  v.onclick = $('play').onclick = () => { if (!broken) v.paused ? v.play().catch(label) : v.pause(); };
+  $('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1);
+  $('full').hidden = !document.fullscreenEnabled;
+  $('full').onclick = () => $('screen').requestFullscreen().catch(() => { $('full').hidden = true; $('msg').textContent = 'Full screen isn’t available here.'; });
+  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  $('all').onclick = e => { const c = e.target.closest('.card'); if (c) { show(+c.dataset.i); $('top').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); } };
+  const save = (b, dir, ext, what) => b.onclick = async () => {
+    const s = WORLDS[at]; b.disabled = true; $('msg').textContent = `Getting the ${what}…`;
+    try { const r = await fetch(`${dir}/${s.id}.${ext}`); if (!r.ok) throw 0; await downloads.save({ filename: `${s.id}.${ext}`, data: await r.blob() }); $('msg').textContent = `The ${what} is saved.`; }
+    catch { $('msg').textContent = `The ${what} wasn’t saved. Try again.`; }
+    b.disabled = false;
+  };
+  save($('save'), 'loops', 'mp4', 'video'); save($('wall'), 'stills', 'webp', 'wallpaper');
+  self.claude?.use?.('downloads').then(d => { downloads = d; $('wall').hidden = !d; $('save').hidden = !d || broken; }).catch(() => {});
+  let first = 0; try { first = WORLDS.findIndex(s => s.id === localStorage.getItem('worlds')); } catch {}
+  show(Math.max(first, 0), !still); label();
+}
+</script>
+</body>
+</html>
