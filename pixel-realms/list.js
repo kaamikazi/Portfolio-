@@ -1,4 +1,14 @@
-// id, name, page colour, darker colour, accent: each page colour comes from the scene's own palette
+// id, name, page colour, darker colour, accent, width, height: each page colour comes from the scene's own palette
+const LEGENDS = [
+  ['siege', 'The night the dragon came to Saltmere', '#142044', '#0c1430', '#ffa830'],
+  ['stag', 'The stag that carries the autumn', '#5c1c34', '#38203c', '#fcc878'],
+  ['titan', 'The mountain that woke up', '#1a3040', '#10282c', '#d4dc7c'],
+  ['skyport', 'The harbour above the clouds', '#2c4c90', '#14385c', '#ffcc94'],
+  ['undercity', 'The hall where the gold still runs', '#38182c', '#180c18', '#ffb438'],
+  ['whale', 'The whale that brings the rain', '#48387e', '#2c2a68', '#fcd098'],
+  ['market', 'The night the lanterns are let go', '#1e2458', '#141840', '#ffd878'],
+  ['phoenix', 'The bird that burned the winter down', '#10244c', '#0a1638', '#ffcc50'],
+].map(r => [...r, 640, 360]);
 const REALMS = [
   ['keep', 'The dragon at Harrow Keep', '#43265c', '#2a1b47', '#ffb27a'],
   ['turtle', 'The town that walks', '#3e4a80', '#2b3464', '#fcd9a0'],
@@ -12,4 +22,4 @@ const REALMS = [
   ['inn', 'The inn at the end of the pass', '#1f3176', '#141c4c', '#90e0a0'],
   ['sword', 'The sword no one could lift', '#1c4a38', '#10302c', '#e8ec80'],
   ['bones', 'Where the last dragon lay down', '#2c5476', '#1b3a55', '#ffe2a0'],
-];
+].map(r => [...r, 480, 270]);

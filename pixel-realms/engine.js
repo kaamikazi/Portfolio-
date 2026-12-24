@@ -1,7 +1,7 @@
-/* Flat pixel art, 480 x 270. Every pixel is one colour from a small hand-picked palette: no blending, no blur, no 3D.
+/* Flat pixel art, 480 x 270 (or 640 x 360 for the legends). Every pixel is one colour from a small hand-picked palette: no blending, no blur, no 3D.
    Still layers are drawn once; each frame lays them down and draws what moves. All motion repeats every 60 seconds. */
 const Px = (() => {
-  const W = 480, H = 270, N = W * H, FPS = 15, SECS = 60, TAU = Math.PI * 2;
+  const [W, H] = globalThis.PX_SIZE ?? [480, 270], N = W * H, FPS = 15, SECS = 60, TAU = Math.PI * 2;
   const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, k) => a + (b - a) * k, fr = v => v - Math.floor(v), sm = (a, b, v) => { v = clamp((v - a) / (b - a)); return v * v * (3 - 2 * v); };
   const hex = h => { const n = parseInt(h, 16); return (0xff000000 | (n & 255) << 16 | (n & 0xff00) | n >> 16) >>> 0; }, ramp = s => s.trim().split(/\s+/).map(hex);
   const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
