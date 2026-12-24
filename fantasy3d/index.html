@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fantasy worlds in 3D</title>
+<meta name="claude:search" content="Six moving 3D fantasy worlds made with Three.js: a castle on floating islands with an airship, a red dragon on its gold, a starry whale carrying a village past a lighthouse, a lantern-lit tree village with a wizard, a giant stone knight asleep in a green valley, and a stone gate from winter into summer. The camera drifts and follows the mouse or a finger. Watch each one large or full screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Alegreya+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:only dark;--cover-bg:#1c3a66;--cover-ink:#fdf3e2;--cover-accent:#ffc46a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cover-bg);color:var(--cover-ink);font:19px/1.45 "Alegreya Sans",system-ui,sans-serif;transition:background 1.4s,color 1.4s}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+fantasy-scene{height:min(56.25vw,80vh);min-height:300px}
+fantasy-scene:fullscreen{height:100vh}
+h1{font:700 clamp(32px,4.8vw,60px)/1.02 Almendra,Georgia,serif;margin:0;text-wrap:balance}
+.now{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;padding-block:clamp(20px,3vw,34px)}
+.now p{margin:.4em 0 0;max-width:52ch}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 18px/1 "Alegreya Sans",system-ui,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:0;background:var(--cover-accent);color:var(--cover-bg);cursor:pointer;transition:background 1.4s}
+.alt{background:color-mix(in srgb,var(--cover-ink) 16%,var(--cover-bg));color:var(--cover-ink)}
+button:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--cover-ink);outline-offset:3px}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 16px;padding-bottom:clamp(36px,5vw,64px)}
+.pick{display:block;padding:0;min-height:0;background:none;color:inherit;text-align:start;font-weight:400;line-height:1.35}
+.pick img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:9px}
+.pick:hover img,.pick[aria-current=true] img{outline:4px solid var(--cover-accent)}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.pick{font-size:17px}}
+@media(prefers-reduced-motion:reduce){body,button{transition:none}}
+</style>
+</head>
+<body>
+<fantasy-scene id="scene" scene="isles"></fantasy-scene>
+<main class="w">
+  <div class="now">
+    <div aria-live="polite"><h1 id="name">Islands above the clouds</h1><p id="about">A castle on a rock that forgot to fall, and an airship passing by.</p><p id="sorry" hidden>This browser can’t draw 3D, so you are seeing still pictures.</p></div>
+    <div class="row"><button id="next">Next scene</button><button id="pause" class="alt">Pause</button><button id="full" class="alt">Full screen</button></div>
+  </div>
+  <div class="grid" id="all"></div>
+</main>
+<script type="module">
+import './fantasy-scene.js';
+{
+  const $ = id => document.getElementById(id), s = $('scene'), L = customElements.get('fantasy-scene').scenes;
+  $('all').innerHTML = L.map(c => `<button class="pick" data-id="${c.id}"><img src="stills/${c.id}-s.webp" width="640" height="360" alt="">${c.name}</button>`).join('');
+  const mark = c => { $('name').textContent = c.name; $('about').textContent = c.about; document.querySelectorAll('.pick').forEach(b => b.setAttribute('aria-current', b.dataset.id === c.id)); };
+  const go = f => { f(); mark(s.due); s.tell(s.due, 1); };
+  mark(s.due); s.addEventListener('scenechange', e => mark(e.detail)); s.addEventListener('scenefail', () => { $('sorry').hidden = false; $('pause').hidden = true; });
+  $('next').onclick = () => go(() => s.next()); $('pause').onclick = () => { s.paused = !s.paused; $('pause').textContent = s.paused ? 'Play' : 'Pause'; }; if (s.still) $('pause').hidden = true;
+  $('full').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : s.requestFullscreen()).catch(() => {}); if (!s.requestFullscreen) $('full').hidden = true;
+  $('all').onclick = e => { const b = e.target.closest('.pick'); if (b) { go(() => s.show(b.dataset.id)); scrollTo({ top: 0, behavior: s.still ? 'auto' : 'smooth' }); } };
+  addEventListener('keydown', e => { if (e.target.closest?.('input,textarea') || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowRight') go(() => s.next()); if (e.key === 'ArrowLeft') go(() => s.next(-1)); });
+}
+</script>
+</body>
+</html>
