@@ -29,7 +29,8 @@
     // the person's own pictures, moving GIFs and short videos: [{ id, src, video, y, page: [bg, ink, accent] }], y is the height in percent that stays in view
     get own() { return this.mine || []; }
     set own(l) { const old = this.own, key = c => JSON.stringify([c.id, c.src, c.y, c.page]); this.mine = l.map(c => old.find(o => key(o) === key(c)) || { world: 'mine', name: '', focus: .5, y: 50, ...c }); }
-    get all() { return [...order, ...this.own.filter(c => !c.bad)]; }
+    // extra covers are spread evenly among the built-in ones
+    get all() { const l = [...order], x = this.own.filter(c => !c.bad); x.forEach((c, i) => l.splice(Math.round((i + 1) * order.length / (x.length + 1)) + i, 0, c)); return l; }
     async load(c) {
       if (c.loading) return; c.loading = true; let m;
       try {
