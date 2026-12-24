@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel fantasy</title>
+<meta name="claude:search" content="A gallery of 25 looping pixel-art fantasy animations, each one minute long. Thirteen are in the isekai anime look: a student waking in another world, status windows, a summoning circle, an adventurers’ guild, slimes, a demon lord. Twelve are classic fantasy: dragons, wizards, floating castles, a sea serpent. Pick a scene to watch it large, go full screen, or save it as an MP4 video loop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{color-scheme:only dark;--bg:#1b56b4;--deep:#0b2458;--ink:#ffffff;--soft:#d3e6ff;--hot:#ffe14d;--pane:#2869c9;--edge:#a8f4ff;--cut:polygon(8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px),0 8px,4px 8px,4px 4px,8px 4px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 40px/.95 "Jersey 10",ui-monospace,monospace;letter-spacing:.01em;margin:0;text-wrap:balance}
+.w{max-width:1272px;margin:auto;padding-inline:16px}
+header{background:var(--deep)}
+[hidden]{display:none!important}
+#screen{background:#050f2c;display:flex;justify-content:center}
+video,canvas{display:block;width:min(100%,calc(74svh*16/9));aspect-ratio:16/9;background:#050f2c;image-rendering:pixelated;cursor:pointer}
+#screen:fullscreen{align-items:center}#screen:fullscreen :is(video,canvas){width:min(100vw,calc(100vh*16/9))}
+.bar{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding-block:18px 14px}
+.bar p{margin:.35em 0 0;color:var(--soft)}
+h1{font-size:clamp(34px,5vw,56px)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 16px/1 "Atkinson Hyperlegible",system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;background:var(--hot);color:var(--deep);cursor:pointer;clip-path:var(--cut)}
+button.alt{background:var(--pane);color:var(--ink)}
+button:hover{filter:brightness(1.1)}button[disabled]{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}button:focus-visible{outline-offset:-5px;outline-color:var(--deep)}button.alt:focus-visible{outline-color:var(--hot)}.card:focus-visible{outline-color:var(--hot);outline-offset:2px}
+#msg:empty{display:none}
+#msg{margin:0;padding-bottom:14px;color:var(--soft)}
+.sky{width:100%;height:56px;aspect-ratio:auto;cursor:default;background:var(--deep)}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);overflow-x:auto;scrollbar-width:none}
+nav div{display:flex;gap:4px}
+nav a{flex:none;color:var(--ink);font-weight:700;text-decoration:none;padding:11px 10px;white-space:nowrap}
+nav a:first-child{margin-left:-10px}
+nav a:hover{background:var(--hot);color:var(--deep)}
+section{padding-block:32px 44px}#classic{background:#174a3c;--soft:#cfe9cf;--deep:#0a2a22}
+section h2{font-size:clamp(36px,4.6vw,52px)}
+section p{margin:.3em 0 1em;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;align-items:start}
+.card{display:block;padding:0;min-height:0;background:none;clip-path:none;color:var(--ink);text-align:start;font:400 15px/1.3 "Atkinson Hyperlegible",system-ui,sans-serif}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:7px;background:var(--deep);clip-path:var(--cut)}
+.card:hover,.card[aria-current=true]{color:var(--hot);filter:none}.card[aria-current=true]::after{content:"Now showing";display:block;font-weight:700;font-size:14px}
+footer{background:#0a2a22;padding-block:32px;color:var(--soft);font-size:15px}
+footer p{max-width:70ch;margin:0}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="screen"><video id="v" loop muted playsinline aria-describedby="name"></video><canvas id="live" width="480" height="270" hidden role="img" aria-describedby="name"></canvas></div>
+  <div class="w">
+    <div class="bar">
+      <div><h1 id="name" aria-live="polite">This is not my station</h1><p>One of 25 pixel fantasy scenes. Each loops every minute.</p></div>
+      <div class="row"><button id="play">Pause</button><button id="save" hidden>Save video</button><button id="prev" class="alt" aria-label="Previous scene">Back</button><button id="next" class="alt" aria-label="Next scene">Next</button><button id="any" class="alt">Surprise me</button><button id="full" class="alt" hidden>Full screen</button></div>
+    </div>
+    <p id="msg" role="status"></p>
+  </div>
+</header>
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+<nav aria-label="Sections"><div class="w" id="nav"></div></nav>
+<main id="all"></main>
+<footer><div class="w"><p>Every scene is drawn by code. The people, places and creatures are original.</p></div></footer>
+<script src="list.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), v = $('v'), cv = $('live');
+  const SETS = [['isekai', 'Another world', 'The isekai anime look: Haru misses his bus, wakes up somewhere else, and has to start again from level one.'], ['classic', 'Old kingdoms', 'Dragons, wizards, a talking mountain and a very overdue book.']];
+  const by = new Map(SCENES.map((s, i) => [s.id, i])), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('nav').innerHTML = SETS.map(([id, n]) => `<a href="#${id}">${n}</a>`).join('');
+  $('all').innerHTML = SETS.map(([id, n, d]) => `<section id="${id}"><div class="w"><h2>${n}</h2><p>${d}</p><div class="grid">${SCENES.filter(s => s.set === id).map(s => `<button class="card" data-id="${s.id}"><img src="thumbs/${s.id}.webp" width="480" height="270" loading="lazy" alt="">${s.name}</button>`).join('')}</div></div></section>`).join('');
+  let at = 0, downloads = null, live = null, engine = null, wants = true;
+  const label = () => { $('play').textContent = (live ? !live.on : v.paused) ? 'Play' : 'Pause'; };
+  // if a video can't play here, draw the same scene live from its code
+  const mount = (id, on) => {
+    const { W, H, FPS, SECS, renderer } = FantasyScenes, draw = renderer(id), g = cv.getContext('2d'), total = FPS * SECS; let raf = 0, f = 0, last = 0;
+    const paint = () => g.putImageData(new ImageData(new Uint8ClampedArray(draw(f / total).buffer), W, H), 0, 0);
+    const me = { on, stop: () => cancelAnimationFrame(raf) };
+    const tick = now => { raf = requestAnimationFrame(tick); if (!me.on || now - last < 1000 / FPS - 4) return; last = now; f = (f + 1) % total; paint(); };
+    paint(); raf = requestAnimationFrame(tick); return me;
+  };
+  const drawLive = async (id, play) => {
+    engine ??= new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'fantasy-scenes.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+    try { await engine; if (SCENES[at].id !== id) return; live?.stop(); v.hidden = true; $('save').hidden = true; cv.hidden = false; live = mount(id, play); label(); }
+    catch { $('msg').textContent = 'This scene didn’t load. Reload the page to try again.'; }
+  };
+  const toggle = () => { if (live) { live.on = !live.on; label(); } else v.paused ? v.play().catch(label) : v.pause(); };
+  const show = (i, play = true) => {
+    live?.stop(); live = null; cv.hidden = true; v.hidden = false; $('save').hidden = !downloads; wants = play;
+    at = (i + SCENES.length) % SCENES.length; const s = SCENES[at];
+    document.querySelector('.card[aria-current]')?.removeAttribute('aria-current'); document.querySelector(`[data-id="${s.id}"]`).setAttribute('aria-current', 'true');
+    $('name').textContent = s.name; $('msg').textContent = ''; v.poster = `thumbs/${s.id}.webp`; v.src = `loops/${s.id}.mp4`; if (play) v.play().catch(label); else v.load(); try { localStorage.setItem('fantasy', s.id); } catch {}
+  };
+  v.onplay = v.onpause = label; v.onerror = () => drawLive(SCENES[at].id, wants);
+  v.onclick = cv.onclick = $('play').onclick = toggle;
+  $('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1); $('any').onclick = () => show(at + 1 + Math.floor(Math.random() * (SCENES.length - 1)));
+  $('full').hidden = !document.fullscreenEnabled; $('full').onclick = () => $('screen').requestFullscreen().catch(() => { $('full').hidden = true; $('msg').textContent = 'Full screen isn’t available here.'; });
+  addEventListener('keydown', e => { if (e.target.closest?.('nav') || e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  $('all').onclick = e => { const c = e.target.closest('.card'); if (c) { show(by.get(c.dataset.id)); $('top').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); } };
+  $('save').onclick = async () => {
+    const s = SCENES[at]; $('save').disabled = true; $('msg').textContent = 'Getting the video…';
+    try { const r = await fetch(`loops/${s.id}.mp4`); if (!r.ok) throw 0; await downloads.save({ filename: `${s.id}.mp4`, data: await r.blob() }); $('msg').textContent = 'Saved.'; }
+    catch { $('msg').textContent = 'The video wasn’t saved. Press Save video to try again.'; }
+    $('save').disabled = false;
+  };
+  self.claude?.use?.('downloads').then(d => { downloads = d; $('save').hidden = !d || !!live; });
+  // a strip of dithered cloud between the player and the page
+  const sky = $('sky'), cloud = () => { const w = sky.width = Math.ceil(sky.clientWidth / 4), h = sky.height = 14, g = sky.getContext('2d'), B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]; for (let x = 0; x < w; x++) { const top = 6 + Math.sin(x * .11) * 2.6 + Math.abs(Math.sin(x * .23 + 1)) * -3.4 + Math.sin(x * .043 + 2) * 2; for (let y = 0; y < h; y++) { const d = y - top, k = B[(y & 3) * 4 + (x & 3)] / 16; g.fillStyle = d < 0 ? '#0b2458' : d < 1.4 ? '#ffffff' : k > (d - 1.4) / (h - top - 1.4) * 1.1 ? (d < 3.4 ? '#cfe6ff' : '#6fa9f0') : '#1b56b4'; g.fillRect(x, y, 1, 1); } } }; cloud(); addEventListener('resize', cloud);
+  let first = 'arrive'; try { first = localStorage.getItem('fantasy') || first; } catch {}
+  show(by.get(first) ?? 0, !still); label();
+}
+</script>
+</body>
+</html>
