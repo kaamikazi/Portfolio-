@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel realms</title>
-<meta name="claude:search" content="A gallery of 20 looping fantasy scenes in flat, classic pixel art, like the backgrounds of old adventure games. The newest eight show a dragon burning a harbour city, a giant stag with trees for antlers, a stone giant waking, airships over the clouds, a dwarf hall with rivers of gold, a sky whale bringing rain, a lantern festival and a phoenix. Pick a scene to watch it move, go full screen, or save it as a video or picture.">
+<meta name="claude:search" content="A gallery of 28 looping fantasy scenes in flat, classic pixel art, like the backgrounds of old adventure games. The newest eight show everyday life in a fantasy world: a market with small dragons for sale, a bakery, a smithy, a remedy shop, a harvest with a stone golem, fishing, supper at an inn and washing day. Eight legends show a dragon burning a harbour city, a giant stag with trees for antlers, a stone giant waking, airships over the clouds, a dwarf hall with rivers of gold, a sky whale bringing rain, a lantern festival and a phoenix. Pick a scene to watch it move, go full screen, or save it as a video or picture.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 /* the page takes its colours from the scene that is playing */
-:root{color-scheme:only dark;--bg:#142044;--deep:#0c1430;--hot:#ffa830;--ink:#fff6ea}
+:root{color-scheme:only dark;--bg:#2c4860;--deep:#1c3454;--hot:#fcdc84;--ink:#fff6ea}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--deep)}
 body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
@@ -46,25 +46,25 @@ footer{padding-bottom:40px}footer p{margin:0}
   <div id="screen"><canvas id="c" width="640" height="360" role="img" aria-labelledby="name"></canvas></div>
   <div class="w">
     <div class="bar">
-      <h1 id="name" aria-live="polite">The night the dragon came to Saltmere</h1>
+      <h1 id="name" aria-live="polite">Market day in Thornwick</h1>
       <div class="row"><button id="play">Pause</button><button id="prev" aria-label="Previous scene">Back</button><button id="next" aria-label="Next scene">Next</button><button id="full" hidden>Full screen</button><button id="save" hidden>Save video</button><button id="wall" hidden>Save picture</button></div>
     </div>
     <p id="msg" role="status"></p>
   </div>
 </header>
-<main><div class="w" id="all"><h2>Eight pixel legends</h2><div class="grid" id="new"></div><h2>Twelve pixel realms</h2><div class="grid" id="old"></div></div></main>
-<footer><div class="w"><p>The legends are 640 by 360 pixels and the realms 480 by 270. Every scene loops once a minute, and all of them are original and drawn by code.</p></div></footer>
+<main><div class="w" id="all"><h2>Everyday life</h2><div class="grid" id="life"></div><h2>Eight pixel legends</h2><div class="grid" id="legends"></div><h2>Twelve pixel realms</h2><div class="grid" id="realms"></div></div></main>
+<footer><div class="w"><p>The realms are 480 by 270 pixels and everything else is 640 by 360. Every scene loops once a minute, and all of them are original and drawn by code.</p></div></footer>
 <script src="list.js"></script>
 <script>
 {
-  const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d'), ALL = [...LEGENDS, ...REALMS], n = ALL.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d'), ALL = [...LIFE, ...LEGENDS, ...REALMS], n = ALL.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const card = ([id, name, , , , w, h], i) => `<button class="card" data-i="${i}"><img src="stills/${id}.webp" width="${w}" height="${h}" loading="lazy" alt="">${name}</button>`, html = ALL.map(card);
-  $('new').innerHTML = html.slice(0, LEGENDS.length).join(''); $('old').innerHTML = html.slice(LEGENDS.length).join('');
+  for (const [k, set] of [['life', LIFE], ['legends', LEGENDS], ['realms', REALMS]]) $(k).innerHTML = html.splice(0, set.length).join('');
   const cards = [...document.querySelectorAll('.card')];
   let at = 0, playing = !still, clock = 0, last = 0, busy = false, drawn = '', want = true, sent = 0, slow = 0, downloads = null, film = null;
   const id = () => ALL[at][0], video = new Set();
   // Frames are painted live by a worker, one for each picture size. If a browser refuses it, or the device is too slow, the scene's video is shown instead.
-  const crew = {}, painter = w => crew[w] ??= (() => { const k = { ready: false, dead: false }, fail = () => { if (!k.ready) { k.dead = true; busy = false; want = true; } }; try { k.w = new Worker(w === 640 ? 'painter.js?legends' : 'painter.js'); k.w.onerror = () => { k.ready = false; fail(); }; setTimeout(fail, 6000); k.w.onmessage = ({ data }) => { if (data.ready) { k.ready = true; return; } busy = false; const d = performance.now() - sent; slow = data.id === id() && d > 120 ? slow + 1 : 0; if (slow > 12) { slow = 0; video.add(data.id); } if (data.id !== id()) { want = true; return; } g.putImageData(new ImageData(new Uint8ClampedArray(data.buf), c.width, c.height), 0, 0); drawn = data.id; }; } catch { k.dead = true; } return k; })();
+  const crew = {}, painter = w => crew[w] ??= (() => { const k = { ready: false, dead: false }, fail = () => { if (!k.ready) { k.dead = true; busy = false; want = true; } }; try { k.w = new Worker(w === 640 ? 'painter.js?large' : 'painter.js'); k.w.onerror = () => { k.ready = false; fail(); }; setTimeout(fail, 6000); k.w.onmessage = ({ data }) => { if (data.ready) { k.ready = true; return; } busy = false; const d = performance.now() - sent; slow = data.id === id() && d > 120 ? slow + 1 : 0; if (slow > 12) { slow = 0; video.add(data.id); } if (data.id !== id()) { want = true; return; } g.putImageData(new ImageData(new Uint8ClampedArray(data.buf), c.width, c.height), 0, 0); drawn = data.id; }; } catch { k.dead = true; } return k; })();
   const roll = () => { if (film?.of !== id()) { film?.pause(); film = Object.assign(document.createElement('video'), { of: id(), muted: true, loop: true, playsInline: true, src: `loops/${id()}.mp4` }); const f = film; f.onloadedmetadata = () => { f.currentTime = clock * 60; }; f.onerror = () => { if (f === film) $('msg').textContent = 'The moving scene didn’t load, so this is a still picture. Reload the page to try again.'; }; } if (playing && film.paused) film.play().catch(() => {}); if (!playing && !film.paused) film.pause(); if (film.readyState > 1) { g.imageSmoothingEnabled = false; g.drawImage(film, 0, 0, c.width, c.height); drawn = id(); clock = film.currentTime / 60 % 1; } };
   const tick = now => {
     requestAnimationFrame(tick); const dt = now - last; if (dt < 62) return; last = now;
@@ -74,7 +74,7 @@ footer{padding-bottom:40px}footer p{margin:0}
   const label = () => { $('play').textContent = playing ? 'Pause' : 'Play'; };
   const show = i => {
     at = (i + n) % n; const [key, name, bg, deep, hot, w, h] = ALL[at], r = document.documentElement.style; r.setProperty('--bg', bg); r.setProperty('--deep', deep); r.setProperty('--hot', hot);
-    cards.forEach((k, j) => j === at ? k.setAttribute('aria-current', 'true') : k.removeAttribute('aria-current')); $('name').textContent = name; $('msg').textContent = ''; clock = { siege: .095, undercity: .4, stag: .14, titan: .16 }[key] ?? .03; want = true; slow = 0; drawn = '';
+    cards.forEach((k, j) => j === at ? k.setAttribute('aria-current', 'true') : k.removeAttribute('aria-current')); $('name').textContent = name; $('msg').textContent = ''; clock = { fishing: .6, harvest: .1, siege: .095, undercity: .4, stag: .14, titan: .16 }[key] ?? .03; want = true; slow = 0; drawn = '';
     c.width = w; c.height = h; c.style.backgroundImage = `url(stills/${key}.webp)`;
   };
   c.onclick = $('play').onclick = () => { playing = !playing; label(); };

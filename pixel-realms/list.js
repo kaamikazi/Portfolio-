@@ -1,4 +1,14 @@
 // id, name, page colour, darker colour, accent, width, height: each page colour comes from the scene's own palette
+const LIFE = [
+  ['thornwick', 'Market day in Thornwick', '#2c4860', '#1c3454', '#fcdc84'],
+  ['bakery', 'First bread of the morning', '#482824', '#2a181c', '#ffbc48'],
+  ['smithy', 'Last order at the smithy', '#3c2c50', '#241c3c', '#f0986c'],
+  ['fishing', 'Nobody catches much, nobody minds', '#184c74', '#10305c', '#ffe0a0'],
+  ['remedies', 'The remedy shop on Candle Lane', '#28444c', '#1c2c34', '#6cdc94'],
+  ['harvest', 'Harvest with the old stone neighbour', '#6c3c1c', '#40241c', '#fcdc78'],
+  ['supper', 'Supper at the Lantern Inn', '#5c2c28', '#301a20', '#ffbc48'],
+  ['washday', 'Washing day, and the post is early', '#2c4c70', '#1c3454', '#ffcc84'],
+].map(r => [...r, 640, 360]);
 const LEGENDS = [
   ['siege', 'The night the dragon came to Saltmere', '#142044', '#0c1430', '#ffa830'],
   ['stag', 'The stag that carries the autumn', '#5c1c34', '#38203c', '#fcc878'],
