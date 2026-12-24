@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog themes</title>
+<meta name="claude:search" content="Eight visual themes for a personal blog, each shown as a working sample home page with its own artwork, lettering and layout: woodblock print, old book, black and white castle game, ink wash, layered paper, Persian miniature garden, printed zine and pixel town. Pick a theme from the row at the top and the whole page changes; the topic buttons filter the sample posts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Baloo+2:wght@500;800&family=Bowlby+One&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Jersey+10&family=Nunito+Sans:wght@400;700&family=Pixelify+Sans:wght@400;600&family=VT323&family=Work+Sans:wght@400;700&family=Zen+Antique&display=swap">
+<style>
+:root{color-scheme:only light}
+*{box-sizing:border-box;min-width:0}h1,h2,h3,p,figure{margin:0}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#17151c;font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{text-wrap:balance;overflow-wrap:break-word;line-height:1.08}
+img{display:block;width:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.w{max-width:1160px;margin-inline:auto;padding-inline:max(18px,4vw)}
+/* the picker */
+#pick{background:#17151c;color:#f7f3ea;padding:16px 0 14px}
+#pick h1{font:700 24px/1.2 "Nunito Sans",system-ui,sans-serif}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px max(18px,4vw) 10px;max-width:1160px;margin:auto;scrollbar-width:thin;scrollbar-color:#6b6478 transparent}
+.row button{flex:0 0 128px;scroll-snap-align:center;text-align:start;font-size:15px;line-height:1.25;opacity:.8}
+.row img{aspect-ratio:16/10;margin-bottom:6px}.row [aria-pressed=true]{opacity:1;font-weight:700}.row [aria-pressed=true] img{outline:3px solid #f7f3ea;outline-offset:2px}.row button:hover{opacity:1}
+#why{max-width:72ch}
+@media(min-width:1120px){.row button{flex:1 1 0}}
+/* shared bits of the sample blog */
+.kinds{display:flex;flex-wrap:wrap;gap:8px}.kinds button{padding:0 14px}
+#blog{color:var(--ink);isolation:isolate;flex:1;padding-bottom:64px}.none{padding:30px 0}
+#foot{background:#17151c;color:#f7f3ea;padding:18px 0;font-size:15px}
+#blog:not(.mini){background-color:var(--bg)}
+/* woodblock */
+.wood{--bg:#143261;--ink:#f6e9cb;font:19px/1.55 "Zen Antique",Georgia,serif}
+.wood .hero{height:clamp(270px,43vw,560px);object-position:50% 58%}
+.wood .band{background:#f3e4c1;color:#143261;padding-block:22px}.wood .band .w{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between}
+.wood h2{font-size:clamp(42px,6.4vw,76px);font-weight:400}.wood .kinds button{border-bottom:3px solid transparent;padding:0 6px}.wood .kinds [aria-pressed=true]{border-color:#c8321f}
+.wood article{display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 26px;padding-block:30px}
+.wood .seal{background:#c8321f;width:86px;height:104px;display:grid;place-content:center;text-align:center;line-height:1.05;font-size:17px}.wood .seal b{font-size:44px;font-weight:400;display:block}
+.wood h3{font-size:clamp(26px,3.4vw,38px);font-weight:400;margin:2px 0 8px}.wood article p{max-width:62ch}
+.wood .wave{height:22px;background:radial-gradient(circle at 50% 100%,#f3e4c1 4px,#0000 5px 10px,#f3e4c1 11px 12px,#0000 13px 18px,#f3e4c1 19px 20.5px,#0000 21px) 0 0/44px 22px;opacity:.6}
+/* old book */
+.book{--bg:#4a3423;--ink:#2a2118;font:20px/1.5 "IM Fell English",Georgia,serif;padding-top:clamp(16px,3vw,40px)}
+.book .open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#e3d8b8;box-shadow:0 0 0 8px #2c1d12,0 26px 50px #1a0f08}
+.book .leaf{padding:clamp(20px,3.6vw,50px);background:linear-gradient(90deg,#0000 88%,#8a744a55)}.book .leaf+.leaf{background:linear-gradient(270deg,#0000 88%,#8a744a55)}
+.book .leaf:first-child{display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center}
+.book .plate{aspect-ratio:4/3.6;object-position:26% 50%;margin-bottom:10px;border:1px solid;outline:4px double;outline-offset:5px}
+.book h2{font:400 clamp(40px,5.4vw,66px)/1 "IM Fell English SC",Georgia,serif}.book .cap{font-style:italic}
+.book .leaf+.leaf h3.c{font:400 26px/1 "IM Fell English SC",Georgia,serif;text-align:center;margin-bottom:12px}
+.book .kinds{justify-content:center;border-block:1px solid;padding-block:4px;margin-bottom:10px;gap:0 4px}.book .kinds button{padding:0 9px;font-style:italic}.book .kinds [aria-pressed=true]{background:#2a2118;color:#e3d8b8}
+.book article{padding:10px 0}.book .ln{display:flex;align-items:baseline;gap:8px}.book .ln h3{font-size:25px;font-weight:400}.book .ln span{white-space:nowrap}.book .ln i{flex:1;border-bottom:2px dotted;min-width:20px}.book article p{font-size:18px}
+@media(max-width:820px){.book .open{grid-template-columns:minmax(0,1fr)}.book .leaf,.book .leaf+.leaf{background:none}.book .leaf+.leaf{padding-top:0}}
+/* castle */
+.bit{--bg:#15131a;--ink:#ece6cd;font:23px/1.3 VT323,"Courier New",monospace}
+.bit .hero{height:clamp(280px,46vw,600px);image-rendering:pixelated;object-position:50% 38%}
+.bit h2{font:600 clamp(50px,9vw,112px)/.95 "Pixelify Sans",VT323,monospace;text-align:center;margin:clamp(14px,2.4vw,30px) 0 8px}
+.bit .sub{text-align:center}.bit .kinds{justify-content:center;margin:20px 0}.bit .kinds [aria-pressed=true]{background:#ece6cd;color:#15131a}
+.bit article{border:3px solid #ece6cd;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 22px;padding:16px 20px;margin-top:12px;align-items:start}
+.bit article:hover,.bit article:first-of-type{background:#ece6cd;color:#15131a}.bit h3{font:600 28px/1.1 "Pixelify Sans",VT323,monospace;margin-bottom:4px}.bit .r{text-align:end}
+@media(max-width:640px){.bit article{grid-template-columns:minmax(0,1fr) auto}.bit article div{grid-column:1/-1;grid-row:2}}
+/* ink */
+.sumi{--bg:#ece7da;--ink:#26241f;font:500 21px/1.6 "Cormorant Garamond",Georgia,serif}
+.sumi .hero{height:clamp(260px,44vw,580px);object-position:50% 45%;mix-blend-mode:multiply;-webkit-mask:linear-gradient(#000 78%,#0000);mask:linear-gradient(#000 78%,#0000)}
+.sumi .mid{max-width:660px;margin:auto;padding-inline:20px}
+.sumi h2{font-size:30px;font-weight:600;display:flex;gap:14px;align-items:center}.sumi h2::before{content:"";width:26px;height:26px;background:#a82a22;border-radius:4px}
+.sumi .one{padding:26px 0 40px}.sumi .one h3{font-size:clamp(40px,6vw,62px);font-weight:500;line-height:1.02;margin:4px 0 16px}.sumi .one p.t{font-size:25px;line-height:1.5}
+.sumi .kinds{margin:0 -10px;gap:0}.sumi .kinds button{padding:0 10px}.sumi .kinds [aria-pressed=true]{text-decoration:underline;text-underline-offset:7px;text-decoration-color:#a82a22}
+.sumi .ls button{display:grid;grid-template-columns:120px minmax(0,1fr);width:100%;text-align:start;align-items:center;font-size:24px;line-height:1.2;padding:8px 0}.sumi .ls span{font-size:19px;font-style:italic}.sumi .ls button:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.sumi .ls b{font-weight:500}
+/* paper */
+.paper{--bg:#2c2560;--ink:#fff3dc;font:500 19px/1.5 "Baloo 2","Nunito Sans",sans-serif;padding-bottom:0!important}
+.paper .hero{height:clamp(300px,47vw,620px);object-position:50% 28%}.paper .hd{color:#4b1d4c;margin-top:-40px}
+.paper .sheet{position:relative;padding-block:46px 62px;filter:drop-shadow(0 -7px 6px #2b0f3a55)}
+.paper .sheet::before{content:"";position:absolute;inset:0;background:var(--c);z-index:-1;-webkit-mask:var(--m) top center/100% 40px no-repeat,linear-gradient(#000 0 0) 0 39px/100% 100% no-repeat;mask:var(--m) top center/100% 40px no-repeat,linear-gradient(#000 0 0) 0 39px/100% 100% no-repeat}
+.paper .sheet+.sheet{margin-top:-40px}
+.paper .sheet:nth-of-type(2){color:#4b1d4c}.paper h2{font-weight:800;font-size:clamp(46px,7.4vw,88px);line-height:.95}.paper h3{font-weight:800;font-size:clamp(28px,3.8vw,42px)}
+.paper .kinds{margin-top:14px}.paper .kinds button{background:#fff3dc;color:#4b1d4c;border-radius:22px;box-shadow:0 3px 5px #4b1d4c55}.paper .kinds [aria-pressed=true]{background:#d9364b;color:#fff}
+.paper article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 36px;align-items:baseline}.paper article p{max-width:60ch}@media(max-width:700px){.paper article{grid-template-columns:minmax(0,1fr)}}
+/* garden */
+.mini{--bg:#173c80;--ink:#2b2013;font:19px/1.6 Amiri,Georgia,serif;padding-top:clamp(12px,2.4vw,34px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='%23e6b84a'%3E%3Ccircle cx='28' cy='28' r='3.4'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='.75'%3E%3Ccircle cx='28' cy='20.500' r='3.6'/%3E%3Ccircle cx='28' cy='35.500' r='3.6'/%3E%3Ccircle cx='20.500' cy='28' r='3.6'/%3E%3Ccircle cx='35.500' cy='28' r='3.6'/%3E%3C/g%3E%3Cg fill='%23d2483a'%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='56' cy='0' r='6'/%3E%3Ccircle cx='0' cy='56' r='6'/%3E%3Ccircle cx='56' cy='56' r='6'/%3E%3C/g%3E%3C/svg%3E") #173c80}
+.mini .page{max-width:1080px;margin:auto;width:calc(100% - 28px);background:#f3e6c4;border:10px solid #d9a93a;box-shadow:0 0 0 4px #173c80,0 0 0 9px #f3e6c4}
+.mini .hero{height:clamp(230px,40vw,500px);object-position:50% 100%}
+.mini .in{padding:clamp(18px,3vw,38px)}.mini h2{font-size:clamp(44px,6.6vw,78px);text-align:center;color:#173c80;line-height:1}.mini .sub{text-align:center;font-style:italic;font-size:21px}
+.mini .kinds{justify-content:center;margin:16px 0 26px}.mini .kinds button{border:2px solid #173c80;border-radius:22px 22px 4px 4px;padding-top:4px}.mini .kinds [aria-pressed=true]{background:#1d7a5b;border-color:#1d7a5b;color:#fff}
+.mini .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.mini article{border:2px solid #c4902a;padding:16px 20px 20px;background:#fbf3dc}.mini article:nth-child(3n+1){background:#dcead2}.mini article:nth-child(3n+2){background:#f8dcd3}.mini h3{font-size:29px;color:#173c80;margin:2px 0 6px}
+/* zine */
+.zine{--bg:#f7f2e4;--ink:#1c357f;font:17px/1.5 "Work Sans",system-ui,sans-serif}
+.zine .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#ef4f3a}.zine .top img{height:100%;min-height:clamp(240px,40vw,520px);object-position:36% 40%}
+.zine .nm{padding:clamp(18px,3.4vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:26px;color:#fff8e6;background:radial-gradient(circle,#1c357f 28%,#0000 31%) 0 100%/11px 11px repeat-x,linear-gradient(#0000 0 0);background-size:11px 11px}
+.zine h2{font:400 clamp(44px,6.1vw,88px)/.95 "Bowlby One",Impact,sans-serif;color:#1c357f}.zine .nm p{font-weight:700;font-size:20px;color:#1c357f}
+.zine .kinds{padding-block:20px}.zine .kinds button{border:3px solid;font-weight:700}.zine .kinds [aria-pressed=true]{background:#1c357f;color:#f7f2e4}
+.zine .g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.zine article{grid-column:span 2;padding:20px;display:flex;flex-direction:column;gap:10px;justify-content:space-between;background:#fbc65a}
+.zine article:nth-child(1){grid-column:span 4;background:#1c357f;color:#f7f2e4}.zine article:nth-child(1) h3{font-size:clamp(34px,4.6vw,58px)}.zine article:nth-child(2){background:radial-gradient(circle,#f58a78 30%,#0000 33%) 0 0/9px 9px,#f9b3a5}.zine article:nth-child(4){background:#ef4f3a;color:#14265e}.zine article:nth-child(5){background:#b9cdf0}.zine article:nth-child(6){grid-column:1/-1;background:#fff;box-shadow:inset 0 0 0 3px #1c357f}
+.zine h3{font:400 26px/1.02 "Bowlby One",Impact,sans-serif}.zine .d{font-weight:700}
+@media(max-width:760px){.zine .top{grid-template-columns:minmax(0,1fr)}.zine .g{grid-template-columns:minmax(0,1fr)}.zine article,.zine article:nth-child(1){grid-column:auto}}
+/* town */
+.town{--bg:#e8977c;--ink:#2b1c45;font:17px/1.55 "Nunito Sans",system-ui,sans-serif}
+.town .map{position:relative;background:linear-gradient(#2d2c5e 0%,#2d2c5c 8%,#2d2c5c 17%,#4d3c79 25%,#4d3c79 33%,#795696 42%,#7c5494 50%,#b272a1 58%,#b97099 67%,#b97099 75%,#e6987c 83%,#e7987c 92%,#e7987c 100%)}.town .map img{max-width:1160px;margin:auto;image-rendering:pixelated;-webkit-mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
+.town .in{position:relative;max-width:1160px;margin:auto}
+.town h2{font:400 clamp(44px,7vw,92px)/.9 "Jersey 10",monospace;color:#fff1d6;position:absolute;left:max(18px,4vw);top:18px;max-width:4.4em;text-shadow:4px 4px 0 #2b1c45}
+.town .kinds button{font:400 24px/1 "Jersey 10",monospace;background:#fff1d6;color:#2b1c45;box-shadow:0 4px 0 #2b1c45;padding:0 12px}.town .kinds [aria-pressed=true]{background:#2b1c45;color:#fff1d6}
+@media(min-width:900px){.town .kinds{display:contents}.town .kinds button{position:absolute;transform:translate(-50%,-50%)}.town .kinds button::after{content:"";position:absolute;left:50%;top:100%;width:4px;height:22px;background:#2b1c45;margin-left:-2px}.town .kinds button:first-child::after{display:none}.town .kinds button:nth-child(5)::after,.town .kinds button:nth-child(7)::after{top:50%;width:46px;height:4px;margin:-2px 0 0;left:100%}.town .kinds button:nth-child(7)::after{left:auto;right:100%}}
+@media(max-width:899px){.town .kinds{padding:14px 18px}.town h2{position:static;max-width:none;padding:16px 18px 6px}.town .in{display:flex;flex-direction:column}.town .in h2{order:-1}.town .map{background:linear-gradient(#2d2a5e 0 20%,#e8977c 90%)}}
+.town .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px;padding-top:26px}
+.town article{background:#fff1d6;padding:18px 20px;box-shadow:0 0 0 4px #2b1c45,8px 8px 0 4px #b8566a}.town h3{font:400 34px/.95 "Jersey 10",monospace;margin:4px 0 8px}
+@media(prefers-reduced-motion:no-preference){#blog.in{animation:i .45s ease-out}@keyframes i{from{opacity:.2}}}
+</style></head><body>
+<header id="pick"><div class="w"><h1>Eight looks for your blog</h1></div><div class="row" id="row" role="group" aria-label="Themes"></div><p class="w" id="why" style="max-width:1160px" aria-live="polite"></p></header>
+<main id="blog"></main>
+<footer id="foot"><p class="w">The posts here are samples. Your own posts, photos and drafts are not touched.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),NAME='Random things',LINE='My days, what I read, what I saw, and what I make of it.';
+const KINDS=['My day','Read','Saw','Experience','Philosophy','Everything else'];
+const POSTS=[
+ ['My day',24,'The power went out at eight','So we sat on the roof and talked until the lights came back. Nobody was in a hurry to go down.'],
+ ['Read',21,'A book that ends too early','I turned the page and it was the last one. I have been finishing the story in my head all week.'],
+ ['Saw',19,'An old man feeding pigeons','He had a name for every one of them, and he was very sure he had them right.'],
+ ['Experience',15,'My first time on a night train','You sleep in one city and wake up in another. It still feels like a small trick.'],
+ ['Philosophy',11,'Is a slow day a wasted day?','I did almost nothing today, and I remember more of it than I do of last week.'],
+ ['Everything else',6,'Things I keep in my pocket','Two keys, a bus ticket, a pen that does not work, and a stone I like.']];
+let kind='',one=0;
+const kinds=()=>`<div class="kinds" role="group" aria-label="Topics">${['',...KINDS].map((k,i)=>`<button data-k="${k}" aria-pressed="${k===kind}" style="${PIN[i]}">${k||'All'}</button>`).join('')}</div>`;
+const PIN=['left:8%;top:93%','left:42%;top:7%','left:73.5%;top:5%','left:29%;top:37%','left:28%;top:88%','left:63%;top:22%','left:74%;top:72%'];
+const list=()=>POSTS.filter(p=>!kind||p[0]===kind),each=f=>list().map(f).join('');
+const img=(n,a,c='hero')=>`<img class="${c}" src="art/${n}.webp" alt="${a}">`;
+const mask=p=>`--m:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='${p}'/%3E%3C/svg%3E&quot;)`;
+const WAVES=['M0 24C150 0 300 4 460 20S760 40 900 18S1120 6 1200 20V40H0Z','M0 10C180 34 320 36 520 16S860 2 1000 22S1150 32 1200 16V40H0Z','M0 28C120 12 260 4 420 14S700 38 880 28S1100 2 1200 12V40H0Z'],SHEETS=['#f7a25c','#ef8060','#c03d5d','#a63c78','#74357f','#4d2f78','#2c2560'];
+const T={
+ woodblock:['wood','Woodblock diary','ukiyo','Sea blue, cream and a red stamp for each day. Calm but strong, and the closest to your Ghost of Tsushima mood.',()=>`${img('ukiyo','Woodblock print of a great wave, a boat, a snowy mountain and a pagoda')}<div class="band"><div class="w"><div><h2>${NAME}</h2><p>${LINE}</p></div>${kinds()}</div></div><div class="w">${each(([k,d,t,x])=>`<article><div class="seal"><b>${d}</b>Dec</div><div><p>${k}</p><h3>${t}</h3><p>${x}</p></div></article><div class="wave"></div>`)}</div>`],
+ oldbook:['book','Old book','engraving','Your blog opens like a book from a fantasy library, and every post is a line in the contents page. Good if you write a lot.',()=>`<div class="w"><div class="open"><div class="leaf">${img('engraving','Engraving of a dragon flying over a mountain','plate')}<h2>${NAME}</h2><p class="cap">${LINE}</p></div><div class="leaf"><h3 class="c">The contents</h3>${kinds()}${each(([k,d,t,x])=>`<article><div class="ln"><h3>${t}</h3><i></i><span>${d} Dec</span></div><p>${x}</p></article>`)}</div></div></div>`],
+ castle:['bit','Castle at night','onebit','Only black and bone white, like a lost horror game. Posts are save files. This is your Bloodborne mood.',()=>`${img('onebit','Black and white pixel art of a hunter on a bridge below a huge moon and a castle')}<div class="w"><h2>${NAME}</h2><p class="sub">${LINE}</p>${kinds()}${each(([k,d,t,x])=>`<article><span>File ${POSTS.length-POSTS.findIndex(p=>p[2]===t)}</span><div><h3>${t}</h3><p>${x}</p></div><span class="r">${k}<br>${d} Dec</span></article>`)}</div>`],
+ ink:['sumi','Quiet ink','sumi','Almost empty, with one post at a time and room to think. The best one for philosophy and long, slow writing.',()=>{const l=list(),p=l[one]||l[0];return`${img('sumi','Ink painting of a pine, misty mountains and a small boat')}<div class="mid"><h2>${NAME}</h2><div class="one"><p><i>${p[0]}, ${p[1]} December</i></p><h3>${p[2]}</h3><p class="t">${p[3]}</p></div>${kinds()}<div class="ls">${l.map((q,i)=>q===p?'':`<button data-one="${i}"><span>${q[1]} December</span><b>${q[2]}</b></button>`).join('')}</div></div>`}],
+ paper:['paper','Paper storybook','papercut','Soft cut paper, and every post is a sheet stacked on the last one. Warm and friendly, and it matches your cartoon.',()=>`${img('papercut','Cut paper scene of a red dragon flying past the sun to a castle')}<section class="sheet hd" style="--c:${SHEETS[0]};${mask(WAVES[0])}"><div class="w"><h2>${NAME}</h2><p>${LINE}</p>${kinds()}</div></section>${list().map(([k,d,t,x],i)=>`<section class="sheet" style="--c:${SHEETS[i+1]};${mask(WAVES[(i+1)%3])}"><article class="w"><p>${k}, ${d} December</p><div><h3>${t}</h3><p>${x}</p></div></article></section>`).join('')}`],
+ garden:['mini','Painted garden','miniature','A page from an old Persian manuscript: deep blue, gold and flowers. Rich, detailed and very rare for a blog.',()=>`<div class="page">${img('miniature','Persian miniature of friends on a carpet in a flowering garden')}<div class="in"><h2>${NAME}</h2><p class="sub">${LINE}</p>${kinds()}<div class="g">${each(([k,d,t,x])=>`<article><p>${k}, ${d} December</p><h3>${t}</h3><p>${x}</p></article>`)}</div></div></div>`],
+ zine:['zine','Printed zine','riso','Loud colour blocks and big letters, like a small magazine you print at home. Made for short, random posts.',()=>`<div class="top"><div class="nm"><h2>${NAME}</h2><p>${LINE}</p></div>${img('riso','Two-colour print of a dragon in front of a yellow sun')}</div><div class="w">${kinds()}<div class="g">${each(([k,d,t,x])=>`<article><p class="d">${k}, ${d} Dec</p><div><h3>${t}</h3><p style="margin-top:8px">${x}</p></div></article>`)}</div></div>`],
+ town:['town','Little pixel town','iso','The menu is a place. Every sign in it is one of your topics, so people walk around your blog instead of scrolling it.',()=>`<div class="map"><div class="in">${img('iso','Pixel art floating island with a house, a tower, a market stall and a waterfall','')}<h2>${NAME}</h2>${kinds()}</div></div><div class="w"><div class="g">${each(([k,d,t,x])=>`<article><p>${k}, ${d} December</p><h3>${t}</h3><p>${x}</p></article>`)}</div></div>`]};
+const ids=Object.keys(T);let now='';
+const draw=fresh=>{const id=T[location.hash.slice(1)]?location.hash.slice(1):ids[0],[c,,,why,f]=T[id],b=$('blog');if(id!==now){now=id;one=0;kind='';fresh=1}
+ b.className=c;b.innerHTML=f();$('why').textContent=why;
+ for(const x of $('row').children){x.setAttribute('aria-pressed',x.dataset.t===id);if(fresh&&x.dataset.t===id)$('row').scrollTo({left:x.offsetLeft-$('row').clientWidth/2+64})}
+ if(fresh){b.classList.remove('in');void b.offsetWidth;b.classList.add('in')}};
+$('row').innerHTML=ids.map(i=>`<button data-t="${i}"><img src="art/${T[i][2]}.webp" alt="">${T[i][1]}</button>`).join('');
+$('row').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.t};
+$('blog').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.one){one=+b.dataset.one}else{kind=b.dataset.k;one=0}const k=b.dataset.k;draw();(k===undefined?$('blog').querySelector('.kinds button'):[...$('blog').querySelectorAll('[data-k]')].find(x=>x.dataset.k===k))?.focus({preventScroll:true})};
+addEventListener('hashchange',()=>draw());draw(1);
+}
+</script></body></html>
