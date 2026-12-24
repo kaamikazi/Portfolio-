@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel realms</title>
+<meta name="claude:search" content="A gallery of 12 looping fantasy scenes in flat, classic pixel art, like the backgrounds of old adventure games: a red dragon by a castle, a town on a giant walking turtle, floating islands, a kraken around a ship, giant mushrooms, a waterfall city, an endless library, a wizard’s tower, a lava citadel, a snowbound inn, a sword in a stone and a dragon’s bones in the desert. Pick a scene to watch it move, go full screen, or save it as a video or picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* the page takes its colours from the scene that is playing */
+:root{color-scheme:only dark;--bg:#43265c;--deep:#2a1b47;--hot:#ffb27a;--ink:#fff6ea}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep)}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.45 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1272px;margin:auto;padding-inline:16px}
+[hidden]{display:none!important}
+header{background:var(--bg)}
+#screen{background:var(--deep);display:flex;justify-content:center;align-items:center}
+canvas{display:block;width:min(100%,calc(78svh*16/9));aspect-ratio:16/9;image-rendering:pixelated;background:var(--deep) center/100% 100% no-repeat;cursor:pointer}
+#screen:fullscreen canvas{width:min(100vw,calc(100vh*16/9))}
+.bar{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding-block:18px}
+h1,h2{font-family:"Jersey 15",ui-monospace,monospace;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 16px/1 "Atkinson Hyperlegible",system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;background:var(--deep);color:var(--ink);cursor:pointer}
+button:hover{background:#0006}
+#play{background:var(--hot);color:var(--deep)}
+button[disabled]{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+#msg{margin:0;padding-bottom:16px}#msg:empty{display:none}
+main{padding-block:36px 40px}
+h2{font-size:clamp(32px,4vw,42px);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;align-items:start}
+.card{display:block;padding:0;background:none;text-align:start;font-weight:400;line-height:1.25}
+.card:hover{background:none;color:var(--hot)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-bottom:8px;image-rendering:pixelated}
+.card[aria-current=true]{color:var(--hot)}.card[aria-current=true] img{outline:4px solid var(--hot)}
+footer{padding-bottom:40px}footer p{margin:0}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}.card{font-size:17px}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div id="screen"><canvas id="c" width="480" height="270" role="img" aria-labelledby="name"></canvas></div>
+  <div class="w">
+    <div class="bar">
+      <h1 id="name" aria-live="polite">The dragon at Harrow Keep</h1>
+      <div class="row"><button id="play">Pause</button><button id="prev" aria-label="Previous scene">Back</button><button id="next" aria-label="Next scene">Next</button><button id="full" hidden>Full screen</button><button id="save" hidden>Save video</button><button id="wall" hidden>Save picture</button></div>
+    </div>
+    <p id="msg" role="status"></p>
+  </div>
+</header>
+<main><div class="w"><h2>Twelve pixel realms</h2><div class="grid" id="all"></div></div></main>
+<footer><div class="w"><p>Each scene is 480 by 270 pixels and loops once a minute. All of them are original and drawn by code.</p></div></footer>
+<script src="list.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), c = $('c'), g = c.getContext('2d'), n = REALMS.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches, FILES = ['engine', 'beasts', 'build', 'realms-1', 'realms-2', 'realms-3', 'realms-4'];
+  $('all').innerHTML = REALMS.map(([id, name], i) => `<button class="card" data-i="${i}"><img src="stills/${id}.webp" width="480" height="270" loading="lazy" alt="">${name}</button>`).join('');
+  const cards = [...document.querySelectorAll('.card')];
+  let at = 0, playing = !still, clock = .03, last = 0, busy = false, drawn = '', want = true, paint = null, downloads = null, inline = {};
+  const put = (id, buf) => { busy = false; if (id !== REALMS[at][0]) { want = true; return; } g.putImageData(new ImageData(new Uint8ClampedArray(buf), 480, 270), 0, 0); drawn = id; };
+  // frames come from a worker; if the browser refuses one, the page paints them itself
+  const here = async () => { try { for (const f of FILES) await new Promise((ok, no) => { const s = document.createElement('script'); s.src = f + '.js'; s.onload = ok; s.onerror = no; document.body.append(s); }); paint = (id, t) => { const d = inline.id === id ? inline.d : (inline = { id, d: Px.renderer(id) }).d; put(id, d(t).buffer); }; busy = false; } catch { $('play').hidden = true; $('msg').textContent = 'The moving scene didn’t load, so this is a still picture. Reload the page to try again.'; } };
+  let switched = false; const fallback = () => { if (!switched) { switched = true; paint = null; here(); } };
+  try { const k = new Worker('painter.js'), wait = setTimeout(fallback, 6000); k.onerror = () => { clearTimeout(wait); fallback(); }; k.onmessage = ({ data }) => { if (switched) return; if (data.ready) { clearTimeout(wait); paint = (id, t) => k.postMessage({ id, t }); } else put(data.id, data.buf); }; } catch { fallback(); }
+  const tick = now => {
+    requestAnimationFrame(tick); const dt = now - last; if (dt < 62) return; last = now; if (playing) clock = (clock + Math.min(dt, 250) / 60000) % 1;
+    if (paint && !busy && (playing || want)) { busy = true; want = false; paint(REALMS[at][0], Math.round(clock * 900) / 900); }
+  };
+  const label = () => { $('play').textContent = playing ? 'Pause' : 'Play'; };
+  const show = i => {
+    at = (i + n) % n; const [id, name, bg, deep, hot] = REALMS[at], r = document.documentElement.style; r.setProperty('--bg', bg); r.setProperty('--deep', deep); r.setProperty('--hot', hot);
+    cards.forEach((k, j) => j === at ? k.setAttribute('aria-current', 'true') : k.removeAttribute('aria-current')); $('name').textContent = name; if (paint) $('msg').textContent = ''; clock = .03; want = true;
+    g.clearRect(0, 0, 480, 270); c.style.backgroundImage = `url(stills/${id}.webp)`; try { localStorage.setItem('realm', id); } catch {}
+  };
+  c.onclick = $('play').onclick = () => { playing = !playing; label(); };
+  $('prev').onclick = () => show(at - 1); $('next').onclick = () => show(at + 1);
+  $('full').hidden = !document.fullscreenEnabled;
+  $('full').onclick = () => $('screen').requestFullscreen().catch(() => { $('full').hidden = true; $('msg').textContent = 'Full screen isn’t available here.'; });
+  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  $('all').onclick = e => { const k = e.target.closest('.card'); if (k) { show(+k.dataset.i); $('top').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); } };
+  const save = (b, what, get) => b.onclick = async () => { b.disabled = true; $('msg').textContent = `Getting the ${what}…`; try { await downloads.save(await get(REALMS[at][0])); $('msg').textContent = `The ${what} is saved.`; } catch { $('msg').textContent = `The ${what} wasn’t saved. Try again.`; } b.disabled = false; };
+  save($('save'), 'video', async id => { const r = await fetch(`loops/${id}.mp4`); if (!r.ok) throw 0; return { filename: `${id}.mp4`, data: await r.blob() }; });
+  save($('wall'), 'picture', async id => { const k = document.createElement('canvas'); k.width = 1920; k.height = 1080; const x = k.getContext('2d'); x.imageSmoothingEnabled = false; if (drawn !== id) throw 0; x.drawImage(c, 0, 0, 1920, 1080); return { filename: `${id}.png`, data: await new Promise(r => k.toBlob(r)) }; });
+  self.claude?.use?.('downloads').then(d => { downloads = d; $('save').hidden = $('wall').hidden = !d; }).catch(() => {});
+  let first = 0; try { first = REALMS.findIndex(r => r[0] === localStorage.getItem('realm')); } catch {}
+  show(Math.max(first, 0)); label(); requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
