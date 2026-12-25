@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Down the well</title>
+<meta name="claude:search" content="Chapter one of a pixel art mystery puzzle adventure. A kid chases a runaway goat down an old well and comes up in the palm of a giant stone hand that somebody tied to the ground. Free it with the goat, a brook and a round stone, then become the hand: dig, lift and lead a river to a sleeping well. One mouse button or one finger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:only dark;--ink:#fff3cf;--deep:#0a1a2c;--gold:#fccf66}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:400 20px/1.35 "Pixelify Sans",ui-monospace,monospace;overflow:hidden;font-variant-ligatures:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.card{position:fixed;left:clamp(20px,5vw,72px);bottom:clamp(24px,7vh,72px);max-width:min(520px,calc(100vw - 40px));opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s;text-shadow:0 2px 0 var(--deep),0 0 18px var(--deep),0 0 36px var(--deep)}
+body[data-end] #end,[data-stage=title] #title{opacity:1;visibility:visible}
+.card::before{content:"";position:absolute;inset:-90px -140px -120px -120px;z-index:-1;background:radial-gradient(closest-side,rgba(10,26,44,.82),rgba(10,26,44,0))}
+h1,h2{font-weight:600;font-size:clamp(44px,8vw,84px);line-height:.95;margin:0 0 .22em;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,54px)}
+p{margin:0 0 1em;max-width:36ch}
+button{font:600 20px/1 "Pixelify Sans",ui-monospace,monospace;min-height:48px;padding:0 24px;border:0;background:var(--gold);color:var(--deep);cursor:pointer;box-shadow:0 4px 0 #7c3a20}
+button:hover{background:#fff0a8}button:active{transform:translateY(3px);box-shadow:0 1px 0 #7c3a20}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#bar{position:fixed;top:14px;right:14px;display:flex;gap:8px}
+#bar button{min-height:44px;padding:0 14px;font-size:16px;background:rgba(10,26,44,.78);color:var(--ink);box-shadow:none}
+#bar button:hover{background:var(--deep)}
+[data-stage=title] #skip,[data-stage=title] #reset,body:not([data-scene=free]) #swap,[data-scene=valley] #skip,[data-scene=free] #skip{display:none}
+#hint{position:fixed;left:50%;bottom:clamp(18px,5vh,44px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0;padding:10px 18px;text-align:center;text-wrap:balance;background:rgba(10,26,44,.8);opacity:0;transition:opacity .35s;pointer-events:none}
+#hint.on{opacity:1}
+[data-stage=title] #hint{opacity:0}
+body:not([data-stage=title]) #title,body:not([data-stage=title]) #title *,body:not([data-end]) #end,body:not([data-end]) #end *{pointer-events:none}
+#voice{position:fixed;left:50%;bottom:calc(clamp(18px,5vh,44px) + 62px);transform:translateX(-50%);width:max-content;max-width:min(30ch,calc(100vw - 32px));margin:0;text-align:center;text-wrap:balance;font-size:26px;line-height:1.2;text-shadow:0 2px 0 var(--deep),2px 0 0 var(--deep),-2px 0 0 var(--deep),0 -2px 0 var(--deep),0 0 14px var(--deep);opacity:0;transition:opacity .3s;pointer-events:none}
+#voice.on{opacity:1}
+[data-stage=title] #voice{opacity:0}
+#wait{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
+body[data-stage] #wait{display:none}
+@media (max-height:480px){#voice{bottom:54px;font-size:20px;max-width:calc(100vw - 32px)}#hint{bottom:10px;padding:6px 14px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){.card,#hint,#voice{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="A small farm in the rain, an old well, and the valley beneath it"></canvas>
+<div id="wait">Waking the valley</div>
+<div class="card" id="title"><h1>Down the well</h1><p>The goat is out again, and it is raining.</p><button id="play">Play</button></div>
+<div class="card" id="end"><h2>The first well is awake</h2><p>Chapter one ends here. Somewhere in this land there are more wells, and more giants asleep.</p><button id="more">Keep playing</button></div>
+<p id="voice" role="status"></p>
+<p id="hint" role="status"></p>
+<div id="bar"><button id="skip">Skip to the valley</button><button id="swap">Be the kid</button><button id="reset">Start over</button><button id="sound" aria-pressed="true">Sound on</button></div>
+<script src="valley.js"></script>
+<script src="home.js"></script>
+<script src="land.js"></script>
+<script src="earth.js"></script>
+<script src="draw.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
