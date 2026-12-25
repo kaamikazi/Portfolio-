@@ -1,3 +1,7 @@
 loops/
 covers/out/
 paper-tales/*.mp4
+
+# full-size pixel-wonders loops; the smaller -blog copies are kept
+pixel-wonders/the-stone-hand.mp4
+pixel-wonders/the-lantern-boat.mp4
