@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Down the well</title>
-<meta name="claude:search" content="The first chapters of a pixel art mystery puzzle adventure. A kid chases a runaway goat down an old well and comes up in the palm of a giant stone hand that somebody tied to the ground. Free it with the goat, a brook and a round stone, then become the hand: dig, lift and lead a river to a sleeping well. Woken wells carry you between lands, and carry stones and water too, up to the snow where a dragon sleeps. One mouse button or one finger.">
+<meta name="claude:search" content="The first three chapters of a pixel art mystery puzzle adventure. A kid chases a runaway goat down an old well and comes up in the palm of a giant stone hand that somebody tied to the ground. Free it with the goat, a brook and a round stone, then become the hand: dig, lift and lead a river to a sleeping well. Woken wells carry you between lands, and carry stones and water too, up to the snow where a dragon sleeps. Free it and become it: breathe fire, melt a lake out of the ice, lie down as a dam or a bridge, and fly to a land no well can reach. One mouse button or one finger.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&display=swap">
 <style>
@@ -25,7 +25,7 @@ button:hover{background:#fff0a8}button:active{transform:translateY(3px);box-shad
 #bar{position:fixed;top:14px;right:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 28px);z-index:3}
 #bar button{min-height:44px;padding:0 14px;font-size:16px;background:rgba(10,26,44,.78);color:var(--ink);box-shadow:none}
 #bar button:hover{background:var(--deep)}
-[data-stage=title] #skip,[data-stage=title] #reset,body:not([data-scene=free]) #swap,body:not([data-wells]) #mapb,[data-wells='1'] #mapb,[data-scene=valley] #skip,[data-scene=free] #skip{display:none}
+[data-stage=title] #skip,[data-stage=title] #reset,body:not([data-scene=free]) #swap,body:not([data-dragon]) #swap2,body[data-vision] #bar,body:not([data-wells]) #mapb,[data-wells='1'] #mapb,[data-scene=valley] #skip,[data-scene=free] #skip{display:none}
 #hint{position:fixed;left:50%;bottom:clamp(18px,5vh,44px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0;padding:10px 18px;text-align:center;text-wrap:balance;background:rgba(10,26,44,.8);opacity:0;transition:opacity .35s;pointer-events:none}
 #hint.on{opacity:1}
 [data-stage=title] #hint{opacity:0}
@@ -35,11 +35,11 @@ body:not([data-stage=title]) #title,body:not([data-stage=title]) #title *,body:n
 [data-stage=title] #voice{opacity:0}
 .soft{background:rgba(10,26,44,.82);color:var(--ink);box-shadow:none}.soft:hover{background:var(--deep)}
 #map{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;padding:76px 20px 20px;background:rgba(8,18,34,.93);overflow:auto}
-#map[hidden]{display:none}body:has(#map:not([hidden])) :is(#voice,#hint){visibility:hidden}
+#map[hidden],figure[hidden],.fly[hidden]{display:none!important}.fly{margin-top:8px;min-height:44px;padding:0 18px;font-size:18px}.glimpse img{filter:grayscale(.5) brightness(.75)}body:has(#map:not([hidden])) :is(#voice,#hint){visibility:hidden}
 .lands{display:flex;gap:clamp(12px,2vw,28px);width:min(1240px,100%);align-items:flex-start}
 figure{flex:1;margin:0;min-width:0}figure>div{position:relative;outline:3px solid #2b5870}figure.me>div{outline-color:var(--gold)}
 figure img{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated}figure b{position:absolute;left:0;top:0;padding:4px 10px;font-weight:600;font-size:18px;background:rgba(10,26,44,.85)}
-figcaption{padding:10px 2px 0;font-size:17px;color:#b9d3d6}.dark img{filter:grayscale(1) brightness(.32)}.unseen img{filter:brightness(0)}.unseen{opacity:.55}
+figcaption{padding:10px 2px 0;font-size:17px;color:#b9d3d6}.dark img{filter:grayscale(1) brightness(.32)}.unseen img{filter:brightness(0)}.unseen>:not(.fly){opacity:.55}
 [data-well]{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;padding:0;background:none;box-shadow:none;color:var(--ink)}[data-well]:hover,[data-well]:active{background:none;transform:translate(-50%,-50%);box-shadow:none}
 [data-well] i{position:absolute;inset:14px;background:var(--gold);box-shadow:0 0 0 4px #7c3a20,0 0 22px 8px rgba(255,220,120,.75);animation:beat 1.6s steps(4) infinite alternate}[data-well]:hover i{background:#fff6c8}[data-well]:disabled{cursor:default}[data-well]:disabled i{background:#33506a;box-shadow:0 0 0 4px #14283c;animation:none}
 [data-well] span{position:absolute;left:50%;top:42px;transform:translateX(-50%);white-space:nowrap;padding:3px 7px;font-size:16px;background:rgba(10,26,44,.88)}@keyframes beat{to{box-shadow:0 0 0 4px #7c3a20,0 0 30px 14px rgba(255,220,120,.9)}}
@@ -47,27 +47,29 @@ figcaption{padding:10px 2px 0;font-size:17px;color:#b9d3d6}.dark img{filter:gray
 body[data-stage] #wait{display:none}
 @media (max-height:480px){#voice{bottom:54px;font-size:20px;max-width:calc(100vw - 32px)}#hint{bottom:10px;padding:6px 14px;font-size:16px}}
 @media (max-width:700px){.lands{flex-direction:column;max-width:420px;gap:10px}.lands figure{width:100%}.dark{order:3}figcaption{padding-top:5px;font-size:16px}#map{justify-content:flex-start;padding-top:122px}#shut{position:sticky;bottom:0}}
-@media (max-height:480px){#map{padding-top:66px;gap:10px}figcaption{font-size:15px;padding-top:6px}}
+@media (max-height:480px){.four .lands{overflow-x:auto;padding:4px 4px 8px}.four figure{flex:0 0 212px}.four .dark{order:3}#map{padding-top:66px;gap:10px;justify-content:flex-start}figcaption{font-size:15px;padding-top:6px}}
 @media (prefers-reduced-motion:reduce){[data-well] i{animation:none}.card,#hint,#voice{transition:none}}
 </style>
 </head>
 <body>
 <canvas id="view" aria-label="A small farm in the rain, an old well, and the valley beneath it"></canvas>
 <div id="wait">Waking the valley</div>
-<div class="card" id="title"><h1>Down the well</h1><p>The goat is out again, and it is raining.</p><button id="play">Play</button> <button id="wells" class="soft">Skip to the wells</button></div>
-<div class="card" id="end"><h2>It opened one eye</h2><p>Three wells are awake now, and so is a dragon. Home is still dark. To be continued.</p><button id="more">Keep playing</button></div>
+<div class="card" id="title"><h1>Down the well</h1><p>The goat is out again, and it is raining.</p><button id="play">Play</button> <button id="wells" class="soft">Skip to the wells</button> <button id="dragon" class="soft">Skip to the dragon</button></div>
+<div class="card" id="end"><h2>Somebody is home</h2><p>Four wells are awake now, and the last one showed you your own farm. Somebody there is tying the red rope. To be continued.</p><button id="more">Keep playing</button></div>
 <p id="voice" role="status"></p>
 <p id="hint" role="status"></p>
 <div id="map" role="dialog" aria-label="Map of the wells" hidden><div class="lands">
 <figure data-land="home" class="dark"><div><img src="map-home.webp" alt=""><b>Home</b></div><figcaption>Still too far. It needs more light.</figcaption></figure>
 <figure data-land="valley"><div><img src="map-valley.webp" alt=""><b>The valley</b></div><figcaption>The hand waits here.</figcaption></figure>
-<figure data-land="snow"><div><img src="map-snow.webp" alt=""><b>The snow</b></div><figcaption>Something big sleeps here.</figcaption></figure>
+<figure data-land="snow"><div><img src="map-snow.webp" alt=""><b>The snow</b></div><figcaption>Something big sleeps here.</figcaption><button class="fly" hidden>Fly here</button></figure>
+<figure data-land="ice" hidden><div><img src="map-ice.webp" alt=""><b>The ice</b></div><figcaption>No well shines here.</figcaption><button class="fly" hidden>Fly here</button></figure>
 </div><button id="shut">Close</button></div>
-<div id="bar"><button id="skip">Skip to the valley</button><button id="mapb">Map</button><button id="swap">Be the kid</button><button id="reset">Start over</button><button id="sound" aria-pressed="true">Sound on</button></div>
+<div id="bar"><button id="skip">Skip to the valley</button><button id="mapb">Map</button><button id="swap">Be the kid</button><button id="swap2">Be the dragon</button><button id="reset">Start over</button><button id="sound" aria-pressed="true">Sound on</button></div>
 <script src="valley.js"></script>
 <script src="home.js"></script>
 <script src="land.js"></script>
 <script src="earth.js"></script>
+<script src="dragon.js"></script>
 <script src="draw.js"></script>
 <script src="sound.js"></script>
 <script src="game.js"></script>
