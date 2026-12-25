@@ -1,8 +1,9 @@
-// The lie of the four lands, shared by the baker and the game.
+// The lie of the five lands, shared by the baker and the game.
 // home: a small farm in the rain, with an old well behind it.
 // valley: a high meadow with a lake, a landslide across the old river bed, a dry pond below, and a brook that guards one of the knots.
 // snow: high and cold. A dry stream bed runs from one well down to another, and a dragon sleeps curled round the second.
 // ice: over the mountains, where no well shines. A lake behind a wall of ice, a ravine, a gate tied shut, and something frozen in.
+// sea: islands no well reaches. A sandbar the tide covers, a cliff island with a pool shut in by sand, and one island that breathes.
 'use strict';
 const LAND = (() => {
   const W = 960, H = 540, D = 740, Z0 = -20; // world units: width, height of the picture, depth of the land, where it starts
@@ -41,7 +42,7 @@ const LAND = (() => {
   // boulders: x, z, size, which one
   const ROCKS = { snow: [[332, 384, 9, 3], [446, 418, 8, 5], [378, 432, 11, 7], [470, 312, 7, 9], [386, 218, 9, 11], [246, 236, 12, 13], [520, 344, 8, 15]], ice: [[300, 366, 10, 4], [424, 352, 8, 6], [250, 470, 12, 8], [352, 462, 8, 10], [668, 462, 10, 12], [782, 356, 9, 14], [752, 500, 12, 16], [592, 212, 11, 18]] };
   // where small feet cannot go
-  const SOLID = { home: [], valley: [], snow: ROCKS.snow.map(r => r.slice(0, 3)), ice: ROCKS.ice.map(r => r.slice(0, 3)) };
+  const SOLID = { home: [], valley: [], snow: ROCKS.snow.map(r => r.slice(0, 3)), ice: ROCKS.ice.map(r => r.slice(0, 3)), sea: [] };
   // where the dragon's head lies while it sleeps
   const HEAD = on(104, .85, 23, 0);
   const snowHeight = (x, z) => { let h = mix(45, 12, ss(350, 590, x + (z - 300) * .45)) + (fbm(x * .012, z * .012, 21, 4) - .5) * 15 + ss(190, 60, z) * 26 + ss(800, 940, x) * 14, e = 0; const ring = Math.hypot((x - DR.x) / DR.rx, (z - DR.z) / DR.rz), w = Math.hypot(x - TOP.x, z - TOP.z), wx = x + (noise(x * .05, z * .05, 3) - .5) * 7, wz = z + (noise(z * .05, x * .05, 5) - .5) * 7;
@@ -63,9 +64,22 @@ const LAND = (() => {
     if (r < 34) { h = mix(-42, h, ss(18, 27, r)); if (r < 27 && r > 17) e = 2; }
     ICE.forEach(([a, b, c, q, t], i) => { const o = Math.hypot((x - a) / c, (z - b) / q) + (noise(x * .13, z * .13, i) - .5) * .35; if (o < 1) ice = Math.max(ice, i ? t * (1 - o ** 3) * (.86 + noise(x * .2, z * .2, 4) * .3) : Math.max(0, 62 + noise(x * .15, z * .15, 2) * 7 - h) * ss(1, .72, o)); });
     return [h, e, ice]; };
-  const make = (place = 'valley') => { const height = { home: homeHeight, valley: valleyHeight, snow: snowHeight, ice: iceHeight }[place]; const h = new Float32Array(W * D), e = new Uint8Array(W * D), ice = place === 'ice' ? new Float32Array(W * D) : null; for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) { const [a, b, c] = height(i + .5, j + .5 + Z0); h[j * W + i] = a; e[j * W + i] = b; if (ice) ice[j * W + i] = c; } return { h, e, ice }; };
-  return { W, H, D, Z0, hash, mix, clamp, ss, noise, fbm, near, BROOK, SPRING, ISLET, GAP, HOLE, MESA, PATH, WELL, FIELD, TOP, LOW, STREAM, BREAK, LEAK, CHASM, DR, SPINE, HEAD, ROCKS, SOLID, TARN, RILL, RAVINE, FROST, BROKEN, GATE, ICE, POOLS: { valley: [LAKE, SPRING], home: [], snow: [], ice: [TARN] }, HOLES: { valley: [HOLE], home: [], ice: RAVINE.filter(p => p[0] > 60 && p[0] < 900).map(p => [p[0], p[1]]), snow: [[362, 405], [388, 402], [412, 400], [428, 398]] },
+  // ---- sea ----
+  // the long island, the bar of sand with two rocks to wait on, the cliff island, its pool, and the mouth of the pool that sand has closed
+  const TIDE = { low: 2.5, mid: 10, high: 19 }, LONG = { seed: 4, x: 214, z: 456, rx: 206, rz: 92 }, CLIFF = { seed: 8, x: 800, z: 330, rx: 112, rz: 96 }, COVE = { seed: 5, x: 806, z: 340, rx: 40, rz: 30 }, BAR = curve([[322, 386, 6], [360, 344, 4.4], [404, 318, 4.2], [446, 288, 4.4], [486, 270, 4.2], [512, 262, 4]]), PERCH = [[378, 330, 9], [452, 284, 9]], MOUTH = curve([[806, 340, 5], [770, 336, 4.5], [734, 330, 4], [700, 326, 2], [660, 322, -4]]), SANDS = [722, 329, 17], SHELL = { x: 582, z: 246, yaw: 2.95 }, STEP = [738, 414],
+    ISLES = [{ seed: 3, x: 118, z: 170, rx: 62, rz: 40, top: 24 }, { seed: 6, x: 520, z: 610, rx: 84, rz: 40, top: 22 }, { seed: 7, x: 842, z: 128, rx: 60, rz: 34, top: 26 }, { seed: 2, x: 880, z: 600, rx: 52, rz: 38, top: 25 }, { seed: 9, x: 408, z: 116, rx: 40, rz: 24, top: 25 }],
+    PALMS = [[284, 532, 54], [326, 522, 46], [360, 512, 52], [384, 494, 44], [252, 386, 50], [138, 440, 50], [170, 472, 56], [206, 446, 44], [96, 160, 48], [126, 176, 56], [146, 160, 42], [488, 604, 50], [520, 618, 44], [552, 606, 56], [828, 122, 48], [858, 132, 54], [872, 596, 50], [894, 610, 44], [404, 114, 40], [850, 286, 46], [872, 318, 52], [866, 374, 44], [762, 398, 48], [784, 262, 48]];
+  ROCKS.sea = [[116, 468, 10, 4], [256, 466, 8, 7], [640, 96, 15, 11], [664, 108, 10, 9], [620, 470, 13, 13], [604, 486, 9, 15], [330, 210, 12, 17], [900, 236, 12, 5], [764, 288, 9, 6]]; SOLID.sea = [...ROCKS.sea.map(r => r.slice(0, 3)), ...PALMS.map(([x, z]) => [x, z, 4])];
+  const seaHeight = (x, z) => { let h = -26 + (fbm(x * .014, z * .014, 51, 4) - .5) * 22, e = 1; const w = (noise(x * .06, z * .06, 3) - .5) * 9, v = (noise(z * .06, x * .06, 5) - .5) * 9, up = (o, top, shore, wide) => { const l = oval(x, z, o, o.seed); if (l > 1.1) return l; h = Math.max(h, mix(-22, shore, ss(1.1, .12, l))); if (l < .12) h = Math.max(h, mix(shore, top + (fbm(x * .03, z * .03, 7, 3) - .5) * 5, ss(.12, .12 - wide, l))); if (l < -.14 + (noise(x * .1, z * .1, 6) - .5) * .12) e = 0; return l; };
+    up(LONG, 25, 6, .34); for (const o of ISLES) up(o, o.top, 5, .5);
+    const [b, y] = near(x + w * .5, z + v * .5, BAR); if (b < 34) h = Math.max(h, mix(y, -20, ss(9, 34, b))); for (const [a, c, q] of PERCH) { const d = Math.hypot(x - a, z - c) + (noise(x * .2, z * .2) - .5) * 3; if (d < q + 7) { h = Math.max(h, mix(18.5 + (noise(x * .3, z * .3, 4) - .5), 3, ss(q - 1, q + 7, d))); if (d < q + 4) e = 2; } }
+    // cliffs all round, a way down to the pool from the east, and sand where the pool once opened to the sea
+    const l = oval(x, z, CLIFF, CLIFF.seed), [m, t] = near(x + w * .4, z + v * .4, MOUTH), c = oval(x, z, COVE, COVE.seed); if (l < .7) { h = Math.max(h, mix(-20, 3, ss(.7, .05, l))); if (l < .06) { h = mix(3, 37 + (fbm(x * .04, z * .04, 8, 3) - .5) * 3, ss(.06, -.03, l)); e = l < -.05 ? 0 : 2; const q = ss(1.5, .1, c); h = mix(h, 13, q * ss(-.02, -.18, l) * ss(758, 800, x + (z - 340) * .1)); if (c < .32) { h = Math.min(h, mix(6.5, 13, ss(-.25, .32, c))); e = 1; } } }
+    if (m < 20 && x < 806) { h = Math.min(h, Math.max(t, mix(t, h, ss(8, 13, m)))); if (m < 12) e = x > 706 ? 1 : e; const s = Math.hypot((x - SANDS[0]) * 1.05, (z - SANDS[1]) * .8); if (s < SANDS[2] + 5 && m < 14) { h = Math.max(h, mix(24 + (noise(x * .15, z * .15, 2) - .5) * 2, t, ss(SANDS[2] - 3, SANDS[2] + 3, s))); e = 1; } }
+    return [h, e]; };
+  const make = (place = 'valley') => { const height = { home: homeHeight, valley: valleyHeight, snow: snowHeight, ice: iceHeight, sea: seaHeight }[place]; const h = new Float32Array(W * D), e = new Uint8Array(W * D), ice = place === 'ice' ? new Float32Array(W * D) : null; for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) { const [a, b, c] = height(i + .5, j + .5 + Z0); h[j * W + i] = a; e[j * W + i] = b; if (ice) ice[j * W + i] = c; } return { h, e, ice }; };
+  return { W, H, D, Z0, hash, mix, clamp, ss, noise, fbm, near, BROOK, SPRING, ISLET, GAP, HOLE, MESA, PATH, WELL, FIELD, TOP, LOW, STREAM, BREAK, LEAK, CHASM, DR, SPINE, HEAD, ROCKS, SOLID, TARN, RILL, RAVINE, FROST, BROKEN, GATE, ICE, TIDE, LONG, CLIFF, COVE, BAR, PERCH, MOUTH, SANDS, SHELL, STEP, ISLES, PALMS, POOLS: { valley: [LAKE, SPRING], home: [], snow: [], ice: [TARN], sea: [] }, HOLES: { valley: [HOLE], home: [], ice: RAVINE.filter(p => p[0] > 60 && p[0] < 900).map(p => [p[0], p[1]]), snow: [[362, 405], [388, 402], [412, 400], [428, 398]], sea: [] },
     // a well whose rim the water reaches: x, z, radius, height of the rim
-    RIMS: { valley: [POND.x, POND.z, 9, 2.2], home: null, snow: [LOW.x, LOW.z, 12, LOW.level], ice: [FROST.x, FROST.z, 12, FROST.level] }, RIVER, OUTLET, LAKE, POND, SLIDE, PLUG, oval, make };
+    RIMS: { valley: [POND.x, POND.z, 9, 2.2], home: null, sea: null, snow: [LOW.x, LOW.z, 12, LOW.level], ice: [FROST.x, FROST.z, 12, FROST.level] }, RIVER, OUTLET, LAKE, POND, SLIDE, PLUG, oval, make };
 })();
 if (typeof module !== 'undefined') module.exports = LAND;

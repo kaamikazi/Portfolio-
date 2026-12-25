@@ -7,6 +7,7 @@ const Music = (() => {
     valley: { beat: .62, root: 48, scale: [0, 2, 4, 5, 7, 9, 11], chords: [0, 4, 5, 3], busy: .62, high: 12, voice: 'reed', pad: .62 },
     snow: { beat: .84, root: 45, scale: [0, 2, 3, 5, 7, 8, 10], chords: [0, 5, 2, 6], busy: .42, high: 24, voice: 'glass', pad: .8 },
     ice: { beat: .78, root: 40, scale: [0, 1, 3, 5, 7, 8, 10], chords: [0, 5, 1, 6], busy: .4, high: 24, voice: 'glass', pad: .9 },
+    sea: { beat: .74, root: 43, scale: [0, 2, 4, 5, 7, 9, 10], chords: [0, 3, 6, 3], busy: .5, high: 24, voice: 'soft', pad: .8 },
     stars: { beat: 1.1, root: 48, scale: [0, 2, 4, 6, 7, 9, 11], chords: [0, 1, 0, 1], busy: .5, high: 24, voice: 'glass', pad: 1 },
     home: { beat: .58, root: 48, scale: [0, 2, 4, 5, 7, 9, 11], chords: [0, 3, 4, 0, 5, 3, 4, 0], busy: .72, high: 12, voice: 'reed', pad: .7 },
   };
