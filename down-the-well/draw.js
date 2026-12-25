@@ -8,7 +8,7 @@ const RAMPS = ['0a1a2c0c2836113a3e19524027703a3f92346cb236a5d04a', '0a1c2e0d2f3b
   '2a18284c24287c3a20ab5a1ed58428f0ac3efccf66fff0a8', '2a1226541a2a8c2230c23430e8523cfb7c54ffae7cffd8a8', '0a1222141e3422304a36486253687e7c919eadbdbce4e8d8',
   '221a2a3a28305a3a367e5140a26c4cc48c60dcb080f2d6a8', '06202f0830400c465614626c24868a4cb0a694dac4e8fcec', '1c122034202a4e2e306c40388a5642a87250c69266e2b886',
   '3a30486a5a709c8c98c4b8b8e2dcd0f6f2e4fffdf4ffffff', '2c1a305a2030963028d05024f07c2cffa63effd068fff0b0', '3b3350635468917a7ec2a894e6d0a8f7e8c0fff6daffffff',
-  '3a20305c3038864840b06a50d08c66e8ac80f8cca0ffe6c4', '7a2c1cb04a18e07018ff9828ffbe48ffdc78fff2b4ffffe8', '30182c54283080402cac5c30d08040e8a45cf8c888ffe8bc', '6a7a8a6a7a8a8a94988a9498b8b8aab8b8aad8d0b8d8d0b8'];
+  '3a20305c3038864840b06a50d08c66e8ac80f8cca0ffe6c4', '7a2c1cb04a18e07018ff9828ffbe48ffdc78fff2b4ffffe8', '0a2444103a6218588028809c48aab884d0d0c0ece6f2fffc', '6a7a8a6a7a8a8a94988a9498b8b8aab8b8aad8d0b8d8d0b8'];
 
 // the farm lies under rain: the same colours with most of the warmth washed out, but for lamps, cloth and skin
 const RAIN = RAMPS.map((r, j) => { let o = ''; const k = { 10: 0, 13: 0, 3: .34, 4: .18, 11: .25, 12: .25, 14: .4 }[j] ?? .66, q = j === 10 || j === 13 ? 1 : .82; for (let i = 0; i < 8; i++) { const c = [0, 2, 4].map(n => parseInt(r.substr(i * 6 + n, 2), 16)), l = c[0] * .3 + c[1] * .59 + c[2] * .11; o += c.map((v, n) => Math.min(255, Math.round((v + (l * [.74, .92, 1.12][n] + [6, 8, 14][n] - v) * k) * q)).toString(16).padStart(2, '0')).join(''); } return o; });
