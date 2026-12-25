@@ -33,6 +33,9 @@ body:not([data-stage=title]) #title,body:not([data-stage=title]) #title *,body:n
 #voice{position:fixed;left:50%;bottom:calc(clamp(18px,5vh,44px) + 62px);transform:translateX(-50%);width:max-content;max-width:min(30ch,calc(100vw - 32px));margin:0;text-align:center;text-wrap:balance;font-size:26px;line-height:1.2;text-shadow:0 2px 0 var(--deep),2px 0 0 var(--deep),-2px 0 0 var(--deep),0 -2px 0 var(--deep),0 0 14px var(--deep);opacity:0;transition:opacity .3s;pointer-events:none}
 #voice.on{opacity:1}
 [data-stage=title] #voice{opacity:0}
+.row{display:flex;flex-wrap:wrap;gap:12px}.row[hidden]{display:none}#chapters{margin-top:14px}body:not([data-saved]) #resume{display:none}
+#ask{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:rgba(8,18,34,.72)}#ask[hidden]{display:none}#ask>div{max-width:420px;padding:24px;background:var(--deep);outline:3px solid #2b5870}
+#saved{position:fixed;left:16px;top:14px;margin:0;padding:8px 14px;font-size:16px;background:rgba(10,26,44,.78);opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}#saved.on{opacity:1}[data-stage=title] #saved{opacity:0}
 .soft{background:rgba(10,26,44,.82);color:var(--ink);box-shadow:none}.soft:hover{background:var(--deep)}
 #map{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;padding:76px 20px 20px;background:rgba(8,18,34,.93);overflow:auto}
 #map[hidden],figure[hidden],.fly[hidden]{display:none!important}.fly{margin-top:8px;min-height:44px;padding:0 18px;font-size:18px}.glimpse img{filter:grayscale(.5) brightness(.75)}body:has(#map:not([hidden])) :is(#voice,#hint){visibility:hidden}
@@ -54,7 +57,7 @@ body[data-stage] #wait{display:none}
 <body>
 <canvas id="view" aria-label="A small farm in the rain, an old well, and the valley beneath it"></canvas>
 <div id="wait">Waking the valley</div>
-<div class="card" id="title"><h1>Down the well</h1><p>The goat is out again, and it is raining.</p><button id="play">Play</button> <button id="wells" class="soft">Skip to the wells</button> <button id="dragon" class="soft">Skip to the dragon</button></div>
+<div class="card" id="title"><h1>Down the well</h1><p id="lede">The goat is out again, and it is raining.</p><div class="row"><button id="resume">Keep going</button><button id="play">Play</button><button id="pick" class="soft">Chapters</button></div><div class="row" id="chapters" hidden><button id="hand" class="soft">The hand</button><button id="wells" class="soft">The wells</button><button id="dragon" class="soft">The dragon</button></div></div>
 <div class="card" id="end"><h2>Somebody is home</h2><p>Four wells are awake now, and the last one showed you your own farm. Somebody there is tying the red rope. To be continued.</p><button id="more">Keep playing</button></div>
 <p id="voice" role="status"></p>
 <p id="hint" role="status"></p>
@@ -64,10 +67,13 @@ body[data-stage] #wait{display:none}
 <figure data-land="snow"><div><img src="map-snow.webp" alt=""><b>The snow</b></div><figcaption>Something big sleeps here.</figcaption><button class="fly" hidden>Fly here</button></figure>
 <figure data-land="ice" hidden><div><img src="map-ice.webp" alt=""><b>The ice</b></div><figcaption>No well shines here.</figcaption><button class="fly" hidden>Fly here</button></figure>
 </div><button id="shut">Close</button></div>
+<div id="ask" role="alertdialog" aria-labelledby="askp" hidden><div><p id="askp"></p><div class="row"><button id="yes">Start over</button><button id="no" class="soft">Cancel</button></div></div></div>
+<p id="saved" role="status">Saved</p>
 <div id="bar"><button id="skip">Skip to the valley</button><button id="mapb">Map</button><button id="swap">Be the kid</button><button id="swap2">Be the dragon</button><button id="reset">Start over</button><button id="sound" aria-pressed="true">Sound on</button></div>
 <script src="valley.js"></script>
 <script src="home.js"></script>
 <script src="land.js"></script>
+<script src="save.js"></script>
 <script src="earth.js"></script>
 <script src="dragon.js"></script>
 <script src="draw.js"></script>

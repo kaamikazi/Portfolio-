@@ -24,6 +24,8 @@ const makeDragon = groundY => {
   D.dams = () => D.lift > 3 ? [] : nodes.filter(n => n.r > 4 && n.b < n.g + 6).flatMap((n, i, l) => { const q = l[i + 1], m = { x: n.x, z: n.z, r: n.r * .94, top: n.r * 1.86, soft: 1 }; return q && Math.hypot(q.x - n.x, q.z - n.z) < DS * 1.6 ? [m, { ...m, x: (n.x + q.x) / 2, z: (n.z + q.z) / 2 }] : [m]; });
   // put it somewhere else, stretched out behind its head
   D.set = (land, x, z, yaw) => { D.land = land; D.yaw = D.face = yaw; P = Array.from({ length: NP }, (_, i) => [x - Math.cos(yaw) * i * STEP, z - Math.sin(yaw) * i * STEP]); D.go = D.aim = null; settle(); D.feet = null; D.moved = true; };
+  // where its whole body lies, and back again
+  D.pack = () => ({ land: D.land, P: P.map(p => p.map(v => +v.toFixed(1))), yaw: D.yaw, eye: D.eye, fat: D.fat, snow: D.snow }); D.unpack = o => { D.land = o.land; P = o.P.map(p => p.slice()); D.yaw = D.course = o.yaw; D.face = o.fat > .9 ? D.face : o.yaw; D.eye = o.eye; D.fat = o.fat; D.snow = o.snow; D.go = D.aim = null; settle(); D.feet = null; walk(.016, false); D.moved = true; };
   const forward = d => { const [x, z] = P[0]; P[0] = [x + Math.cos(D.course) * d, z + Math.sin(D.course) * d]; let e; while ((e = Math.hypot(P[0][0] - P[1][0], P[0][1] - P[1][1])) > STEP) { const k = STEP / e; P.splice(1, 0, [mix(P[1][0], P[0][0], k), mix(P[1][1], P[0][1], k)]); } P.length = Math.min(P.length, NP); D.ran += d; D.moved = true; };
   // solid: round things the head goes round [x, z, r]; edge: [[x0, x1], [z0, z1]]
   D.update = (dt, solid, edge) => { D.clock += dt; const fly = D.lift > 2; let want = null, sp = 0, q = 1e9; D.stop = '';
