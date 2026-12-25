@@ -32,6 +32,7 @@ button:hover{background:#fff0a8}button:active{transform:translateY(3px);box-shad
 body:not([data-stage=title]) .card,body:not([data-stage=title]) .card *{pointer-events:none}
 #wait{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
 body[data-stage] #wait{display:none}
+@media (max-height:480px){#hint{bottom:10px;padding:6px 14px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){.card,#hint{transition:none}}
 </style>
 </head>
