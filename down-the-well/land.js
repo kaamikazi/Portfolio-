@@ -1,6 +1,7 @@
-// The lie of the two lands, shared by the baker and the game.
+// The lie of the three lands, shared by the baker and the game.
 // home: a small farm in the rain, with an old well behind it.
 // valley: a high meadow with a lake, a landslide across the old river bed, a dry pond below, and a brook that guards one of the knots.
+// snow: high and cold. A dry stream bed runs from one well down to another, and a dragon sleeps curled round the second.
 'use strict';
 const LAND = (() => {
   const W = 960, H = 540, D = 740, Z0 = -20; // world units: width, height of the picture, depth of the land, where it starts
@@ -31,7 +32,23 @@ const LAND = (() => {
   const PATH = curve([[322, 366], [372, 392], [440, 384], [498, 344], [560, 330], [612, 300], [640, 278]]), WELL = { x: 650, z: 258 }, FIELD = [400, 446, 128, 92];
   const homeHeight = (x, z) => { let h = 22 + (fbm(x * .009, z * .009, 11, 4) - .5) * 14, e = 0; const w = Math.hypot(x - WELL.x, z - WELL.z), [d] = near(x + (noise(x * .06, z * .06, 3) - .5) * 9, z, PATH), y = Math.hypot((x - 322) / 1.3, z - 346); h = mix(h, 27, ss(70, 20, w)); h = mix(h, 22, ss(74, 34, y)); if (d < 7.5) { e = 1; h -= .6; } if (w < 21 + noise(x * .1, z * .1) * 6) e = 1; if (y < 26 + noise(x * .1, z * .1) * 14) e = 1;
     const [fx, fz, fw, fd] = FIELD, q = Math.min(x - fx, fx + fw - x, z - fz, fz + fd - z); if (q > 0) { e = 1; h += Math.sin(z * .9) * .9 * ss(0, 5, q); } return [h, e]; };
-  const make = (place = 'valley') => { const height = place === 'home' ? homeHeight : valleyHeight; const h = new Float32Array(W * D), e = new Uint8Array(W * D); for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) { const [a, b] = height(i + .5, j + .5 + Z0); h[j * W + i] = a; e[j * W + i] = b; } return { h, e }; };
-  return { W, H, D, Z0, hash, mix, clamp, ss, noise, fbm, near, BROOK, SPRING, ISLET, GAP, HOLE, MESA, PATH, WELL, FIELD, POOLS: { valley: [LAKE, SPRING], home: [] }, HOLES: { valley: [HOLE], home: [] }, RIVER, OUTLET, LAKE, POND, SLIDE, PLUG, oval, make };
+  // ---- snow ----
+  // the bed falls from the first well to a low place whose bank is broken: there the water runs off into the chasm, until something fills the gap
+  const TOP = { x: 296, z: 262 }, LOW = { seed: 3, x: 672, z: 402, rx: 46, rz: 31, level: 9 }, STREAM = curve([[296, 262, 39.5], [322, 246, 37], [362, 240, 34], [402, 256, 30.5], [432, 290, 27], [450, 326, 24.4], [480, 352, 26.2], [514, 382, 20], [548, 412, 14], [592, 418, 9], [640, 408, 5]]), BREAK = curve([[450, 326, 24.4], [434, 344, 24.2], [416, 366, 14], [404, 388, -8]]), LEAK = [434, 344], CHASM = [[346, 406, 0], [430, 398, 0]];
+  // the dragon's spine: x, height, z, thickness, from the neck round to the tip of the tail. It leaves an opening to the west.
+  const DR = { x: 672, z: 402, rx: 125, rz: 99, y: 11, k: .8 }, on = (a, k, y, r) => [DR.x + DR.rx * k * Math.cos(a * Math.PI / 180), DR.y + y * DR.k, DR.z + DR.rz * k * Math.sin(a * Math.PI / 180), r * DR.k], SPINE = curve([on(97, .84, 19, 11), on(82, .85, 30, 12.5), on(64, .90, 37, 15), on(46, .96, 36, 19), on(28, 1, 32, 26), on(8, 1.01, 31, 34), on(-16, 1.01, 32, 37), on(-46, 1, 32, 38), on(-74, 1, 31, 36), on(-100, 1, 28, 32), on(-122, 1, 22, 25), on(-139, 1.02, 15, 17), on(-149, 1.03, 11, 11.5), on(-156, 1.05, 9, 8), on(-162, 1.06, 7.5, 5), on(-167, 1.08, 6.5, 1.6)], 5);
+  // where small feet cannot go
+  const SOLID = { home: [], valley: [], snow: [...SPINE.filter((p, i) => i % 3 === 0 && i > 8).map(p => [p[0], p[2], p[3] * .92 + 2]), ...[0, 13, 26, 39].map((d, i) => [DR.x + DR.rx * .85 * Math.cos(1.815) - d * 1.18, DR.z + DR.rz * .85 * Math.sin(1.815) + d * .16, 13 - i * 1.6]), [332, 384, 9], [446, 418, 8], [378, 432, 11], [470, 312, 7], [386, 218, 9], [246, 236, 12], [520, 344, 8]] };
+  // where the dragon's near eye and its nose are
+  const [EYE, NOSE] = [[9, 6.2, 9.6], [38, 1, 3.4]].map(([f, u, s]) => { const F = [-.988, -.081, .132], R = [-.132, 0, -.991], U = [R[1] * F[2] - R[2] * F[1], R[2] * F[0] - R[0] * F[2], R[0] * F[1] - R[1] * F[0]], q = U[1] < 0 ? -1 : 1, h = on(104, .85, 23, 0); return [0, 1, 2].map(i => h[i] + (F[i] * f + U[i] * q * u - R[i] * s) * 1.216); });
+  const snowHeight = (x, z) => { let h = mix(45, 12, ss(350, 590, x + (z - 300) * .45)) + (fbm(x * .012, z * .012, 21, 4) - .5) * 15 + ss(190, 60, z) * 26 + ss(800, 940, x) * 14, e = 0; const ring = Math.hypot((x - DR.x) / DR.rx, (z - DR.z) / DR.rz), w = Math.hypot(x - TOP.x, z - TOP.z), wx = x + (noise(x * .05, z * .05, 3) - .5) * 7, wz = z + (noise(z * .05, x * .05, 5) - .5) * 7;
+    h = mix(h, DR.y + 1 + (noise(x * .05, z * .05, 2) - .5) * 1.6, ss(1.75, 1.3, ring)); h = mix(h, 43.5, ss(66, 34, w)); const l = oval(x, z, LOW, LOW.seed); if (l < .45) { h = mix(3.4, h, ss(-.45, .45, l)); if (l < .06) e = 1; }
+    const [c] = near(x + (noise(x * .11, z * .11, 7) - .5) * 9, z + (noise(z * .11, x * .11, 8) - .5) * 9, CHASM); if (c < 46) h = mix(Math.max(h, 30), h, ss(26, 46, c)); if (c < 21) { h = mix(-42, h, ss(9, 17, c)); if (c > 8) e = 2; }
+    const [d, y] = near(wx, wz, STREAM), [b, v] = near(wx, wz, BREAK); if (d < 34 && l > 0) { h = mix(Math.max(h, y + 5.5), h, ss(14, 34, d)); h = Math.min(h, mix(y, Math.max(h, y + 5.5), ss(4, 13, d))); if (d < 6.5) e = 1; } if (b < 12) { h = Math.min(h, mix(v, h, ss(3.5, 11, b))); if (b < 6) e = c < 19 ? 2 : 1; }
+    return [h, e]; };
+  const make = (place = 'valley') => { const height = { home: homeHeight, valley: valleyHeight, snow: snowHeight }[place]; const h = new Float32Array(W * D), e = new Uint8Array(W * D); for (let j = 0; j < D; j++) for (let i = 0; i < W; i++) { const [a, b] = height(i + .5, j + .5 + Z0); h[j * W + i] = a; e[j * W + i] = b; } return { h, e }; };
+  return { W, H, D, Z0, hash, mix, clamp, ss, noise, fbm, near, BROOK, SPRING, ISLET, GAP, HOLE, MESA, PATH, WELL, FIELD, TOP, LOW, STREAM, BREAK, LEAK, CHASM, DR, SPINE, SOLID, EYE, NOSE, POOLS: { valley: [LAKE, SPRING], home: [], snow: [] }, HOLES: { valley: [HOLE], home: [], snow: [[362, 405], [388, 402], [412, 400], [428, 398]] },
+    // a well whose rim the water reaches: x, z, radius, height of the rim
+    RIMS: { valley: [POND.x, POND.z, 9, 2.2], home: null, snow: [LOW.x, LOW.z, 12, LOW.level] }, RIVER, OUTLET, LAKE, POND, SLIDE, PLUG, oval, make };
 })();
 if (typeof module !== 'undefined') module.exports = LAND;
