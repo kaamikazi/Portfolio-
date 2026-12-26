@@ -1,0 +1,11 @@
+/* The thirty second film: a day in the village with the traveller and the goat. Six shots, each stands alone so they can be drawn side by side.
+   from: where she starts. path: where she walks. cam(t, her): what the camera sees. at: things that happen at a time. */
+const ss = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, mix = (a, b, k) => a + (b - a) * k, lerp = (a, b, k) => a.map((v, i) => mix(v, b[i], k)), her = h => [h.x, h.y + .75, h.z];
+export const SHOTS = [
+  { id: 'down', len: 6, from: [-21.5, -.6], path: [[-13.8, -2.4], [-7.4, -.6]], pace: 2.2, warm: 5, cam: (t, h) => { const k = ss(0, 5, t); return { tall: Math.exp(mix(Math.log(96), Math.log(12.5), k)), at: lerp([-2, 0, 4], her(h), ss(.1, 4.4, t)), fade: (1 - ss(0, 1.6, t)) * .5 }; } },
+  { id: 'stalls', len: 5, from: [-11, -2.4], path: [[-9.2, -2], [-6.4, -2.1], [-2.6, -4.2], [.8, -3.2]], pace: 2.1, warm: 14, cam: (t, h) => ({ tall: 9.6, at: [mix(-9, -1.8, t / 5), 1.2, mix(-4, -4.4, t / 5)] }), at: [[0, V => { for (const i of [0, 1]) V.folk[i].mood = 'wave'; }], [3.2, V => { V.folk[0].mood = ''; }]] },
+  { id: 'fountain', len: 4, from: [-7.6, 4.2], path: [[-4.7, 3.4]], pace: 1.9, warm: 22, cam: t => ({ tall: mix(9.4, 7.6, ss(0, 4, t)), at: [-4.2, .95, 2.8] }), at: [[0, V => { for (const [i, x, z, yaw] of [[1, -.6, -1.9, -.4], [3, .7, 3.6, -1.6]]) Object.assign(V.walkers[i], { x, z, yaw, rest: 99, way: [] }); }], [1.75, V => { V.hero.yaw = 2.3; }], [2.1, V => { V.goat.hop = 1; }], [2.6, V => { V.hero.yaw = -.6; }]] },
+  { id: 'bridge', len: 4.5, from: [9.4, 4], path: [[21, 4]], pace: 2.2, warm: 9, cam: t => ({ tall: mix(18, 14, ss(0, 4.5, t)), at: [mix(12, 16, ss(0, 4.5, t)), 0, mix(-1.4, 2, ss(0, 4.5, t))] }) },
+  { id: 'lake', len: 4, from: [-3, 36.6], path: [[-3, 43.4]], pace: 1.9, warm: 9, cam: t => ({ tall: 14, at: [mix(-2.2, -1.2, t / 4), -2, mix(40.4, 42.2, t / 4)], eve: .22 + t / 4 * .3 }) },
+  { id: 'evening', len: 6.5, from: [-8.6, 1.2], path: [[-5.8, 3], [-1.6, 4.2]], pace: 1.8, warm: 30, own: ['lantern', 'cloak'], cam: (t, h) => { const k = ss(1.7, 6.5, t); return { tall: Math.exp(mix(Math.log(11), Math.log(84), k)), at: lerp(her(h), [0, 0, 4], ss(2, 6, t)), eve: 1, fade: ss(4.9, 6.5, t) * .95 }; } },
+];
