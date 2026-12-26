@@ -44,20 +44,22 @@ p{margin:0 0 .9em}
 #wait{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#8d92ad;color:var(--deep);font-size:30px;gap:14px}
 #wait span{display:block;width:240px;height:12px;background:#2b203833}#wait i{display:block;height:100%;width:4%;background:var(--red)}
 @media(max-width:600px){.card{background:linear-gradient(#2b203800,#2b2038ee 45%)}body{font-size:23px}button{font-size:22px;padding:0 13px}#right{gap:6px}#right button{min-height:44px}#right .z{width:44px}#top{gap:6px}#bag{top:124px}}
+#voice{position:fixed;left:50%;bottom:max(84px,14vh);transform:translateX(-50%);max-width:min(36ch,calc(100vw - 40px));width:max-content;margin:0;text-align:center;font-size:30px;line-height:1.1;color:#fff5de;background:#1c1830cc;padding:10px 18px;opacity:0;transition:opacity .25s;pointer-events:none;text-wrap:balance}#voice.on{opacity:1}#voice:empty{display:none}
 </style>
 </head>
 <body>
 <canvas id="view" aria-label="A market village seen from above, with a traveller in a yellow hat and a goat"></canvas>
 <div id="top" hidden>
   <div id="left"><div id="purse" aria-label="Coins"><i></i><span id="coins">5</span></div><button id="bagb" class="soft" aria-expanded="false">Bag</button></div>
-  <div id="right"><button id="far">Whole valley</button><button id="eve">Evening</button><button id="snd" aria-pressed="true">Sound on</button><button id="in" class="z" aria-label="Zoom in">+</button><button id="out" class="z" aria-label="Zoom out">−</button></div>
+  <div id="right"><button id="far">Whole valley</button><button id="eve">Evening</button><button id="snd" aria-pressed="true">Sound on</button><button id="menu" hidden>Chapters</button><button id="in" class="z" aria-label="Zoom in">+</button><button id="out" class="z" aria-label="Zoom out">−</button></div>
 </div>
 <div id="bag" hidden></div>
 <button id="act" hidden>Talk</button>
+<p id="voice" role="status"></p>
 <p id="hint" role="status"></p>
 <div id="say" role="dialog" aria-live="polite" hidden><b id="who"></b><p id="line"></p><div class="row" id="picks"></div></div>
 <div class="card" id="title" hidden><h1>The market village</h1><p>Somewhere past the old well there is a road east. First, bread, a light and something warm.</p><div class="row"><button id="play">Walk in</button><button id="again" class="soft" hidden>Start over</button></div></div>
-<div class="card" id="end" hidden><h2>The road goes on</h2><p>Bread in the bag, a light in one hand, and a goat that has already eaten its apple.</p><div class="row"><button id="stay">Back to the village</button></div></div>
+<div class="card" id="end" hidden><h2>The road goes on</h2><p>Bread in the bag, a light in one hand, and a goat that has already eaten its apple.</p><div class="row"><button id="stay">Back to the village</button><button id="menu2" class="soft" hidden>Chapters</button></div></div>
 <div id="wait" role="status"><div id="waitt">Setting up the stalls</div><span><i id="bar"></i></span></div>
 <script type="module" src="game.js"></script>
 </body>
