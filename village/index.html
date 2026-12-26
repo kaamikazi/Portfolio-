@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The market village</title>
+<meta name="claude:search" content="A small explorable pixel art village drawn in real 3D from a fixed isometric camera. A traveller in a yellow hat and a goat walk a market square with striped stalls, a fountain, a watermill, a bridge and a lake, talk to stallholders, run errands for coins and pack for the road. Zoom out until clouds cover the valley, or switch to evening when the lanterns light. An open world style cosy exploration game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@600&display=swap">
+<style>
+:root{color-scheme:only dark;--ink:#f8ecd0;--deep:#2b2038;--mid:#4a3850;--red:#c4513a;--gold:#f0c04a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#8d92ad;color:var(--ink);font:400 25px/1.15 "Jersey 10",ui-monospace,monospace;overflow:hidden;font-variant-ligatures:none;user-select:none;-webkit-user-select:none}
+canvas{position:fixed;left:0;top:0;image-rendering:pixelated;touch-action:none;transform-origin:0 0}
+button{font:400 24px/1 "Jersey 10",ui-monospace,monospace;min-height:46px;padding:0 18px;border:0;background:var(--red);color:#fff5de;cursor:pointer;box-shadow:inset 0 -4px 0 #0003}
+button:hover{filter:brightness(1.12)}button:active{box-shadow:inset 0 3px 0 #0003}
+button.soft{background:var(--mid)}button[disabled]{opacity:.55;cursor:default;filter:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2{font-family:"Pixelify Sans",ui-monospace,monospace;font-weight:600;line-height:.95;margin:0 0 .3em;text-shadow:0 3px 0 #2b2038;font-size:clamp(42px,6vw,66px);text-wrap:balance}h2{font-size:clamp(34px,5vw,52px)}
+p{margin:0 0 .9em}
+.card{position:fixed;left:0;bottom:0;padding:clamp(24px,5vw,64px);padding-top:140px;width:100%;max-width:980px;background:radial-gradient(ellipse at 0% 100%,#2b2038f2 30%,#2b203800 72%)}
+.card p{max-width:38ch}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#top{position:fixed;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+#top>*{pointer-events:auto}
+#purse{display:flex;gap:8px;align-items:center;background:var(--deep);color:var(--gold);min-height:46px;padding:0 14px;font:30px/1 "Jersey 10",ui-monospace,monospace}
+#purse i{width:14px;height:14px;background:var(--gold);box-shadow:inset -4px -4px 0 #b9812a}
+#left{display:flex;gap:8px}
+#right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#right button{background:var(--deep)}#right .z{width:46px;padding:0;font-size:32px}
+#bag{position:fixed;left:12px;top:68px;width:min(320px,calc(100vw - 24px));background:var(--deep);padding:16px 18px}
+#bag b{display:block;font-weight:400;font-size:27px;color:var(--gold);margin-bottom:4px}
+#bag ul{list-style:none;margin:0 0 12px;padding:0}#bag ul:last-child{margin:0}
+#bag li{padding:3px 0 3px 26px;position:relative}
+#bag li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;box-shadow:inset 0 0 0 3px #8d7a94}
+#bag li.got::before{background:var(--gold);box-shadow:none}#bag li.got{color:#bba9bb}
+#say{position:fixed;left:50%;bottom:max(16px,3vh);transform:translateX(-50%);width:min(620px,calc(100vw - 24px));background:var(--deep);padding:18px 20px;box-shadow:0 -5px 0 var(--red)}
+#say b{display:block;color:var(--gold);font-weight:400;font-size:28px;margin-bottom:4px}
+#act{position:fixed;transform:translate(-50%,-100%);min-height:42px;padding:0 14px;background:var(--deep);color:var(--gold);white-space:nowrap}
+#hint{position:fixed;left:50%;bottom:max(20px,4vh);transform:translateX(-50%);max-width:calc(100vw - 32px);width:max-content;margin:0;padding:10px 16px;background:#2b2038dd;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+#hint.on{opacity:1}
+#wait{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#8d92ad;color:var(--deep);font-size:30px;gap:14px}
+#wait span{display:block;width:240px;height:12px;background:#2b203833}#wait i{display:block;height:100%;width:4%;background:var(--red)}
+@media(max-width:600px){.card{background:linear-gradient(#2b203800,#2b2038ee 45%)}body{font-size:23px}button{font-size:22px;padding:0 13px}#right{gap:6px}#right button{min-height:44px}#right .z{width:44px}#top{gap:6px}#bag{top:124px}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="A market village seen from above, with a traveller in a yellow hat and a goat"></canvas>
+<div id="top" hidden>
+  <div id="left"><div id="purse" aria-label="Coins"><i></i><span id="coins">5</span></div><button id="bagb" class="soft" aria-expanded="false">Bag</button></div>
+  <div id="right"><button id="far">Whole valley</button><button id="eve">Evening</button><button id="snd" aria-pressed="true">Sound on</button><button id="in" class="z" aria-label="Zoom in">+</button><button id="out" class="z" aria-label="Zoom out">−</button></div>
+</div>
+<div id="bag" hidden></div>
+<button id="act" hidden>Talk</button>
+<p id="hint" role="status"></p>
+<div id="say" role="dialog" aria-live="polite" hidden><b id="who"></b><p id="line"></p><div class="row" id="picks"></div></div>
+<div class="card" id="title" hidden><h1>The market village</h1><p>Somewhere past the old well there is a road east. First, bread, a light and something warm.</p><div class="row"><button id="play">Walk in</button><button id="again" class="soft" hidden>Start over</button></div></div>
+<div class="card" id="end" hidden><h2>The road goes on</h2><p>Bread in the bag, a light in one hand, and a goat that has already eaten its apple.</p><div class="row"><button id="stay">Back to the village</button></div></div>
+<div id="wait" role="status"><div id="waitt">Setting up the stalls</div><span><i id="bar"></i></span></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
