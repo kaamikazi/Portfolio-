@@ -3,7 +3,7 @@
 const Sound = (() => {
   let ac, out, noise, wind, windF, water, waterF, whis, whisG, breath, flame, flameF, rum, rumG, rumO, on = true; const NOTES = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];
   const loop = (type, f, q, g = 0) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = noise; s.loop = true; s.start(0, Math.random() * 3); b.type = type; b.frequency.value = f; b.Q.value = q; v.gain.value = g; s.connect(b).connect(v).connect(out); return [v, b]; };
-  const to = (p, v, t = .15) => p.setTargetAtTime(v, ac.currentTime, t);
+  const to = (p, v, t = .15) => isFinite(v) && p.setTargetAtTime(v, ac.currentTime, t);
   const S = {
     start() { if (ac) { ac.resume(); return; } const A = self.AudioContext || self.webkitAudioContext; if (!A) return; ac = new A(); out = ac.createGain(); out.gain.value = on ? .8 : 0; const c = ac.createDynamicsCompressor(); out.connect(c).connect(ac.destination);
       noise = ac.createBuffer(1, ac.sampleRate * 4, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;

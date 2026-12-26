@@ -47,7 +47,7 @@ figcaption{padding:10px 2px 0;font-size:17px;color:#b9d3d6}.dark img{filter:gray
 [data-well] i{position:absolute;inset:14px;background:var(--gold);box-shadow:0 0 0 4px #7c3a20,0 0 22px 8px rgba(255,220,120,.75);animation:beat 1.6s steps(4) infinite alternate}[data-well]:hover i{background:#fff6c8}[data-well]:disabled{cursor:default}[data-well]:disabled i{background:#33506a;box-shadow:0 0 0 4px #14283c;animation:none}
 [data-well] span{position:absolute;left:50%;top:42px;transform:translateX(-50%);white-space:nowrap;padding:3px 7px;font-size:16px;background:rgba(10,26,44,.88)}@keyframes beat{to{box-shadow:0 0 0 4px #7c3a20,0 0 30px 14px rgba(255,220,120,.9)}}
 #wait{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
-body[data-stage] #wait{display:none}
+body[data-stage]:not([data-far]) #wait{display:none}[data-far] :is(#hint,#voice){visibility:hidden}
 @media (max-height:480px){#voice{bottom:54px;font-size:20px;max-width:calc(100vw - 32px)}#hint{bottom:10px;padding:6px 14px;font-size:16px}}
 @media (max-width:700px){.lands{flex-direction:column;max-width:420px;gap:10px}.lands figure{width:100%}.dark{order:3}figcaption{padding-top:5px;font-size:16px}#map{justify-content:flex-start;padding-top:122px}#shut{position:sticky;bottom:0}}
 @media (max-height:480px){.four .lands{overflow-x:auto;padding:4px 4px 8px}.four figure{flex:0 0 212px}.four .dark{order:3}#map{padding-top:66px;gap:10px;justify-content:flex-start}figcaption{font-size:15px;padding-top:6px}}
@@ -72,7 +72,7 @@ body[data-stage] #wait{display:none}
 <div id="ask" role="alertdialog" aria-labelledby="askp" hidden><div><p id="askp"></p><div class="row"><button id="yes">Start over</button><button id="no" class="soft">Cancel</button></div></div></div>
 <p id="saved" role="status">Saved</p>
 <div id="bar"><button id="skip">Skip to the valley</button><button id="mapb">Map</button><button id="swap">Be the kid</button><button id="swap2">Be the dragon</button><button id="reset">Start over</button><button id="sound" aria-pressed="true">Sound on</button></div>
-<script src="valley.js"></script>
+<script src="things.js"></script>
 <script src="home.js"></script>
 <script src="land.js"></script>
 <script src="save.js"></script>
